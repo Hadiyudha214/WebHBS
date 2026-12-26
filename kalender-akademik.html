@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KALENDER AKADEMIK | AL HIDAYAH BOARDING SCHOOL</title>
+  <meta name="description" content="Kalender akademik Pondok Pesantren Al Hidayah tahun ajaran 2026/2027: jadwal ujian, kegiatan dan lomba, organisasi santri, serta hari libur.">
+  <meta name="theme-color" content="#062419">
+  <meta property="og:title" content="KALENDER AKADEMIK 2026/2027 | AL HIDAYAH BOARDING SCHOOL">
+  <meta property="og:description" content="Jadwal ujian, kegiatan, organisasi santri, dan libur Pondok Pesantren Al Hidayah tahun ajaran 2026/2027.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="aset/logo.png">
+
+  <!-- Penanda JS dipasang sedini mungkin: animasi muncul hanya aktif bila JS berjalan -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Gaya mengikuti tentang-pondok.html dan berita.html: folder aset/ harus ikut diunggah bersama file ini */
+    :root {
+      --ornament: url("aset/ornamen.png");
+      --pattern: url("aset/pola.png");
+      --pattern-gold: url("aset/pola-emas.png");
+
+      --emerald-950: #031a13;
+      --emerald-900: #062419;
+      --emerald-850: #082d20;
+      --emerald-800: #0b3a2a;
+      --emerald-700: #0f4a36;
+      --emerald-600: #156044;
+      --emerald-100: #e3efe8;
+      --gold-300: #f2d488;
+      --gold-400: #e8c15f;
+      --gold-500: #d4a43c;
+      --gold-700: #8a6417;
+      --ivory: #fbf8f1;
+      --cream: #fbf1d8;
+      --ink: #0f2019;
+      --ink-soft: #52625a;
+      --line: #ebe3cf;
+
+      /* Warna kategori kegiatan: selaras dengan palet emerald-emas */
+      --cat-ujian: #0f4a36;
+      --cat-kegiatan: #c9952f;
+      --cat-organisasi: #8c3a2b;
+      --cat-libur: #3d5a6c;
+
+      --gold-gradient: linear-gradient(135deg, #f8e7b0 0%, #e8c15f 40%, #c9952f 75%, #f2d488 100%);
+      --btn-gold: linear-gradient(135deg, #f7dc8c 0%, #e6ba57 50%, #cf9a36 100%);
+      --ease-out: cubic-bezier(0.2, 0.65, 0.2, 1);
+
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+
+      --radius: 20px;
+      --radius-lg: 28px;
+      --shadow-lg: 0 30px 60px -24px rgba(3, 26, 19, 0.45);
+      --shadow-card: 0 26px 50px -30px rgba(91, 64, 8, 0.5), 0 0 0 1px rgba(212, 164, 60, 0.18);
+      --nav-h: 72px;
+      --gutter: clamp(20px, 5vw, 40px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      /* Navbar fixed: tujuan lompatan tidak boleh tertutup navbar */
+      scroll-padding-top: calc(var(--nav-h) + 16px);
+    }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    h1, h2, h3, p { margin: 0; }
+
+    /* Atribut hidden harus menang atas display milik kelas (kegiatan yang tersaring) */
+    [hidden] { display: none !important; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2 * var(--gutter), 1180px);
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .text-gold {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Garis hias emas dari versi Canva (viewBox berasio 6847 : 330) */
+    .divider {
+      --w: 150px;
+      display: block;
+      flex: none;
+      width: var(--w);
+      height: calc(var(--w) / 20.74);
+      fill: currentColor;
+    }
+
+    /* Ikon garis bergaya Lucide dari sprite di awal <body> */
+    .icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 30px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 999px;
+      font: 700 15px/1.2 var(--font-sans);
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn--gold {
+      background: var(--btn-gold);
+      color: #1d1503;
+      box-shadow: 0 14px 30px -12px rgba(207, 154, 54, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn--gold:hover { box-shadow: 0 20px 36px -12px rgba(207, 154, 54, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+
+    /* Kilau yang menyapu tombol saat disorot */
+    .btn--gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.7s ease;
+    }
+
+    .btn--gold:hover::after { transform: translateX(120%); }
+
+    /* Tombol sekunder di atas latar hijau */
+    .btn--ghost {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--gold-400);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Tombol sekunder di atas latar terang */
+    .btn--outline {
+      border: 1px solid rgba(15, 74, 54, 0.28);
+      background: #ffffff;
+      color: var(--emerald-800);
+    }
+
+    .btn--outline:hover { border-color: var(--emerald-700); }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: 10px 20px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .btn .icon { stroke-width: 2.2; }
+
+    /* ---------- Navbar ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: var(--nav-h);
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(3, 26, 19, 0.6), rgba(3, 26, 19, 0));
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .nav.is-scrolled,
+    .nav.is-open {
+      background: rgba(6, 36, 25, 0.86);
+      box-shadow: 0 1px 0 rgba(232, 193, 95, 0.18), 0 14px 30px -18px rgba(0, 0, 0, 0.6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      backdrop-filter: blur(14px) saturate(1.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-name {
+      max-width: 13em;
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.14em;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .menu a,
+    .menu span {
+      position: relative;
+      padding: 10px 14px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* FAQ memang bukan tautan di versi Canva */
+    .menu span { color: rgba(255, 255, 255, 0.5); cursor: default; }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold-400);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .menu a:hover { color: #ffffff; }
+    .menu a:hover::after { transform: scaleX(1); }
+
+    .menu-toggle {
+      display: none;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .bars,
+    .bars::before,
+    .bars::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .bars { position: relative; }
+
+    .bars::before,
+    .bars::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .bars::before { top: -6px; }
+    .bars::after { top: 6px; }
+    .nav.is-open .bars { background-color: transparent; }
+    .nav.is-open .bars::before { transform: translateY(6px) rotate(45deg); }
+    .nav.is-open .bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+    @media (max-width: 979px) {
+      .menu-toggle { display: grid; }
+
+      .menu {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px var(--gutter) 22px;
+        border-bottom: 1px solid rgba(232, 193, 95, 0.2);
+        background: rgba(6, 36, 25, 0.97);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      }
+
+      .nav.is-open .menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .menu a,
+      .menu span {
+        padding: 15px 2px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 17px;
+      }
+
+      .menu a::after { display: none; }
+    }
+
+    /* ---------- Judul halaman ---------- */
+    .page-hero {
+      position: relative;
+      isolation: isolate;
+      padding: calc(var(--nav-h) + clamp(36px, 6vw, 64px)) 0 clamp(84px, 10vw, 116px);
+      overflow: hidden;
+      background:
+        radial-gradient(50% 60% at 50% 0%, rgba(232, 193, 95, 0.16) 0%, rgba(232, 193, 95, 0) 100%),
+        radial-gradient(120% 100% at 50% 0%, var(--emerald-600) 0%, var(--emerald-800) 50%, var(--emerald-950) 100%);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center top / 900px auto repeat;
+      opacity: 0.05;
+    }
+
+    .page-hero-content {
+      display: grid;
+      justify-items: center;
+    }
+
+    .eyebrow {
+      /* padding-left mengimbangi letter-spacing di huruf terakhir agar tetap di tengah */
+      padding-left: 0.4em;
+      color: var(--gold-300);
+      font-size: clamp(12px, 1.4vw, 14px);
+      font-weight: 800;
+      letter-spacing: 0.4em;
+    }
+
+    .page-title {
+      margin-top: 14px;
+      font-size: clamp(38px, 8vw, 80px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      word-spacing: 0.1em;
+      text-transform: uppercase;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.45));
+    }
+
+    .page-hero .divider {
+      --w: clamp(120px, 20vw, 200px);
+      margin: 22px 0 18px;
+      color: var(--gold-400);
+    }
+
+    .page-lead {
+      max-width: 42ch;
+      color: rgba(255, 255, 255, 0.9);
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 2vw, 21px);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .breadcrumb { margin-top: 26px; }
+
+    .breadcrumb ol {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin: 0;
+      padding: 5px;
+      border: 1px solid rgba(232, 193, 95, 0.35);
+      border-radius: 999px;
+      background: rgba(3, 26, 19, 0.35);
+      list-style: none;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .breadcrumb li {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .breadcrumb a,
+    .breadcrumb [aria-current] {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a {
+      color: rgba(255, 255, 255, 0.85);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .breadcrumb a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .breadcrumb [aria-current] {
+      background: rgba(232, 193, 95, 0.16);
+      color: var(--gold-300);
+    }
+
+    .breadcrumb .icon { width: 16px; height: 16px; }
+    .breadcrumb .crumb-sep { color: rgba(232, 193, 95, 0.7); }
+
+    @media (min-width: 768px) {
+      /* Strip ornamen emas di tepi layar, seperti bingkai di halaman Tentang Pondok */
+      .page-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          var(--ornament) left top / 56px auto repeat-y,
+          var(--ornament) right top / 56px auto repeat-y;
+        opacity: 0.35;
+      }
+    }
+
+    /* ---------- Isi utama: menumpuk tepi bawah hero ---------- */
+    .journey {
+      position: relative;
+      isolation: isolate;
+      margin-top: -36px;
+      padding: clamp(40px, 5vw, 60px) 0 clamp(72px, 10vw, 120px);
+      border-radius: 36px 36px 0 0;
+      background: var(--ivory);
+    }
+
+    .journey::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--pattern-gold) center top / 900px auto repeat;
+      opacity: 0.07;
+    }
+
+    /* ---------- Papan keberangkatan (diisi skrip) ---------- */
+    .board {
+      display: grid;
+      gap: 20px;
+      margin-bottom: clamp(36px, 5vw, 52px);
+    }
+
+    .next {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(24px, 3.6vw, 38px);
+      border: 1px solid rgba(232, 193, 95, 0.28);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(120% 140% at 0% 0%, var(--emerald-600) 0%, var(--emerald-800) 45%, var(--emerald-950) 100%);
+      box-shadow: var(--shadow-lg);
+      color: #ffffff;
+    }
+
+    .next::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.07;
+    }
+
+    /* Bantalan rel kereta yang berjejer, seperti versi sebelumnya */
+    .next::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 22px);
+      pointer-events: none;
+    }
+
+    .next-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-300);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .next-label .icon { width: 20px; height: 20px; }
+
+    .next-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .next-title {
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums;
+    }
+
+    .next-when {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+
+    .next-when .icon { width: 17px; height: 17px; color: var(--gold-400); }
+
+    .next-note {
+      max-width: 62ch;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .next-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      margin-top: 24px;
+    }
+
+    .next-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--btn-gold);
+      box-shadow: 0 14px 30px -14px rgba(207, 154, 54, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      color: #1d1503;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .next-count .icon { width: 17px; height: 17px; stroke-width: 2.4; }
+
+    .next-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--gold-300);
+      font: 700 14.5px/1.2 var(--font-sans);
+      cursor: pointer;
+    }
+
+    .next-jump .icon { width: 17px; height: 17px; transition: transform 0.25s ease; }
+    .next-jump:hover { color: #ffffff; }
+
+    .next-after {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(232, 193, 95, 0.2);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14.5px;
+    }
+
+    .next-after strong { color: #ffffff; font-weight: 700; }
+
+    .trip {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(22px, 3vw, 30px);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .trip-title {
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .trip-bar {
+      height: 10px;
+      margin: 16px 0 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--cream);
+      box-shadow: inset 0 1px 2px rgba(91, 64, 8, 0.15);
+    }
+
+    .trip-bar span {
+      display: block;
+      width: var(--p, 0%);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--emerald-600), var(--gold-400));
+      transition: width 1s var(--ease-out);
+    }
+
+    .trip-text {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trip-text strong { color: var(--emerald-800); }
+
+    .trip-sub {
+      margin: 22px 0 10px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .trip-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .trip-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--ivory);
+    }
+
+    .trip-day {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      padding: 6px 0;
+      border-radius: 10px;
+      background: var(--emerald-800);
+      color: var(--gold-300);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .trip-day b {
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-variant-numeric: lining-nums;
+      letter-spacing: 0;
+    }
+
+    .trip-name {
+      overflow: hidden;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .trip-left {
+      color: var(--gold-700);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .trip-empty {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+    }
+
+    @media (min-width: 900px) {
+      .board { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    }
+
+    /* ---------- Penyaring ---------- */
+    .toolbar {
+      display: grid;
+      gap: 16px;
+      margin-bottom: clamp(30px, 4vw, 44px);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 6px 8px 6px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 10px 22px -18px rgba(3, 26, 19, 0.6);
+      color: var(--emerald-800);
+      font: 600 14.5px/1.2 var(--font-sans);
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .dot {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--c, var(--emerald-700));
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 4px var(--c, var(--emerald-700));
+    }
+
+    .chip-count {
+      display: grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--emerald-800);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .chip[aria-pressed="true"] {
+      border-color: var(--emerald-800);
+      background: var(--emerald-800);
+      color: #ffffff;
+    }
+
+    .chip[aria-pressed="true"] .chip-count {
+      background: var(--gold-400);
+      color: #1d1503;
+    }
+
+    .chip[aria-pressed="true"] .dot { box-shadow: 0 0 0 3px var(--emerald-800), 0 0 0 4px rgba(255, 255, 255, 0.8); }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      margin-right: auto;
+      color: var(--emerald-800);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .switch input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .switch-track {
+      position: relative;
+      flex: none;
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background: #d8d1bf;
+      transition: background-color 0.2s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(3, 26, 19, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked + .switch-track { background: var(--emerald-700); }
+    .switch input:checked + .switch-track::after { transform: translateX(18px); }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 3px;
+    }
+
+    .result-count {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    /* ---------- Linimasa ---------- */
+    .line {
+      --node-col: 44px;
+      --date-col: 0px;
+      --rail-x: calc(var(--date-col) + var(--node-col) / 2);
+      position: relative;
+      max-width: 880px;
+      margin-inline: auto;
+    }
+
+    /* Rel putus-putus; bagian yang sudah dilalui diwarnai emas oleh .line-progress */
+    .line::before,
+    .line-progress {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: calc(var(--rail-x) - 2px);
+      width: 4px;
+      border-radius: 2px;
+    }
+
+    .line::before {
+      bottom: 10px;
+      background: repeating-linear-gradient(180deg, rgba(15, 74, 54, 0.26) 0 10px, transparent 10px 20px);
+    }
+
+    .line-progress {
+      z-index: 0;
+      height: var(--progress, 0px);
+      background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+      box-shadow: 0 0 14px rgba(232, 193, 95, 0.55);
+      transition: height 0.8s var(--ease-out);
+    }
+
+    .month { position: relative; }
+    .month + .month { margin-top: 30px; }
+
+    .month-title {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px calc(var(--rail-x) - 20px);
+      padding: 8px 16px 8px 8px;
+      border-radius: 999px;
+      background: var(--emerald-800);
+      box-shadow: 0 12px 24px -16px rgba(3, 26, 19, 0.8);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: lining-nums;
+    }
+
+    /* Tanda stasiun di atas rel */
+    .month-title::before {
+      content: "";
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--emerald-800);
+      border-radius: 50%;
+      background: var(--gold-400);
+      box-shadow: 0 0 0 2px var(--gold-400);
+    }
+
+    .month-count {
+      color: var(--gold-300);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .stops {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stop,
+    .today {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--date-col) var(--node-col) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .stop[data-cat="ujian"] { --c: var(--cat-ujian); }
+    .stop[data-cat="kegiatan"] { --c: var(--cat-kegiatan); }
+    .stop[data-cat="organisasi"] { --c: var(--cat-organisasi); }
+    .stop[data-cat="libur"] { --c: var(--cat-libur); }
+
+    .stop-date { display: none; }
+
+    .stop-node {
+      z-index: 1;
+      grid-column: 2;
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 20px;
+      border: 3px solid var(--c);
+      border-radius: 50%;
+      background: var(--ivory);
+      color: #ffffff;
+    }
+
+    .stop-node .icon {
+      display: none;
+      width: 15px;
+      height: 15px;
+      stroke-width: 2.2;
+    }
+
+    .stop.is-major .stop-node {
+      width: 32px;
+      height: 32px;
+      margin-top: 14px;
+      border-color: var(--ivory);
+      background: var(--c);
+      box-shadow: 0 0 0 2px var(--c), 0 8px 16px -8px rgba(3, 26, 19, 0.7);
+    }
+
+    .stop.is-major .stop-node .icon { display: block; }
+
+    .stop-card {
+      position: relative;
+      grid-column: 3;
+      overflow: hidden;
+      padding: 16px 18px 16px 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 16px 32px -26px rgba(3, 26, 19, 0.5);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Aksen warna kategori di tepi kiri kartu */
+    .stop-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 4px;
+      background: var(--c);
+    }
+
+    .stop.is-major .stop-card {
+      border-color: rgba(212, 164, 60, 0.4);
+      background: linear-gradient(160deg, #ffffff 0%, #fdf7e7 100%);
+    }
+
+    .stop-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tag .icon { width: 12px; height: 12px; stroke-width: 2.6; }
+
+    .tag--ujian { background: var(--emerald-100); color: #0f4a36; }
+    .tag--kegiatan { background: var(--cream); color: #7a5a12; }
+    .tag--organisasi { background: #f6e4df; color: #7a2e2e; }
+    .tag--libur { background: #e4eaee; color: #2f4858; }
+    .tag--major { background: var(--btn-gold); color: #1d1503; }
+    .tag--tentatif { border: 1px dashed rgba(122, 90, 18, 0.5); color: #7a5a12; }
+
+    /* Tag di atas papan hijau */
+    .next .tag--ujian { background: rgba(227, 239, 232, 0.16); color: #cfe6d9; }
+    .next .tag--kegiatan { background: rgba(251, 241, 216, 0.16); color: var(--gold-300); }
+    .next .tag--organisasi { background: rgba(246, 228, 223, 0.16); color: #f3cfc6; }
+    .next .tag--libur { background: rgba(228, 234, 238, 0.16); color: #d9e3ea; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .status .icon { width: 14px; height: 14px; stroke-width: 2.6; }
+    .status--past { color: var(--ink-soft); }
+    .status--soon { color: var(--emerald-700); }
+
+    .status--now {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--btn-gold);
+      color: #1d1503;
+    }
+
+    .stop-title {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      font-variant-numeric: lining-nums;
+    }
+
+    .stop-when {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .stop-when .icon { width: 16px; height: 16px; color: var(--gold-500); }
+
+    .stop-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Status perjalanan. Kegiatan yang sudah lewat diredam lewat warna, bukan opacity,
+       agar teksnya tetap memenuhi kontras minimum WCAG AA */
+    .stop.is-past .stop-card {
+      border-style: dashed;
+      background: #f8f5ec;
+      box-shadow: none;
+    }
+
+    .stop.is-past .stop-card::before { opacity: 0.4; }
+    .stop.is-past .stop-title,
+    .stop.is-past .stop-date { color: var(--ink-soft); }
+    .stop.is-past .stop-node { opacity: 0.55; }
+
+    .stop.is-now .stop-card {
+      border-color: var(--gold-400);
+      box-shadow: 0 0 0 3px rgba(232, 193, 95, 0.35), 0 22px 40px -26px rgba(91, 64, 8, 0.6);
+    }
+
+    .stop.is-now .stop-node { animation: pulse 2.2s ease-in-out infinite; }
+
+    /* Sorotan sesaat setelah melompat dari papan */
+    .stop.is-flash .stop-card { animation: flash 1.6s ease; }
+
+    @keyframes flash {
+      0%, 100% { box-shadow: 0 16px 32px -26px rgba(3, 26, 19, 0.5); }
+      30% { box-shadow: 0 0 0 4px rgba(232, 193, 95, 0.7), 0 22px 40px -26px rgba(91, 64, 8, 0.6); }
+    }
+
+    /* Penanda posisi hari ini (disisipkan skrip) */
+    .today { align-items: center; padding: 4px 0; }
+    .today-date { display: none; }
+
+    .today-node {
+      z-index: 2;
+      grid-column: 2;
+      justify-self: center;
+      width: 26px;
+      height: 26px;
+      border: 3px solid var(--ivory);
+      border-radius: 50%;
+      background: var(--gold-400);
+      box-shadow: 0 0 0 3px var(--gold-400), 0 0 18px 4px rgba(232, 193, 95, 0.55);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    .today-pill {
+      grid-column: 3;
+      justify-self: start;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      padding: 10px 18px;
+      border-radius: 18px;
+      background: var(--btn-gold);
+      box-shadow: 0 14px 30px -14px rgba(207, 154, 54, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      color: #1d1503;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .today-pill .icon { width: 18px; height: 18px; }
+    .today-pill strong { font-weight: 800; }
+
+    .today:focus { outline: none; }
+    .today:focus-visible .today-pill { outline: 3px solid var(--emerald-700); outline-offset: 3px; }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px var(--gold-400), 0 0 16px 2px rgba(232, 193, 95, 0.55); }
+      50% { box-shadow: 0 0 0 7px rgba(232, 193, 95, 0.3), 0 0 24px 6px rgba(232, 193, 95, 0.4); }
+    }
+
+    .empty {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px;
+      border: 1px dashed rgba(15, 74, 54, 0.3);
+      border-radius: var(--radius);
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .source {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 880px;
+      margin: clamp(36px, 5vw, 52px) auto 0;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .source .icon { width: 16px; height: 16px; color: var(--gold-500); }
+
+    @media (min-width: 720px) {
+      .line {
+        --date-col: 96px;
+        --node-col: 60px;
+      }
+
+      .stop-date,
+      .today-date {
+        display: grid;
+        grid-column: 1;
+        justify-items: end;
+        margin-top: 12px;
+        color: var(--emerald-800);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: 0.12em;
+        text-align: right;
+        text-transform: uppercase;
+      }
+
+      .stop-date b,
+      .today-date b {
+        font-family: var(--font-serif);
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0;
+        font-variant-numeric: lining-nums;
+      }
+
+      .today-date { margin-top: 0; color: var(--gold-700); }
+      .stop-card { padding: 18px 22px 18px 26px; }
+      .stop-title { font-size: 21px; }
+    }
+
+    /* ---------- Ajakan SPMB ---------- */
+    .cta-card {
+      --orn: 26px;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      margin-top: clamp(56px, 8vw, 96px);
+      padding: clamp(40px, 6vw, 64px) calc(var(--orn) + clamp(18px, 5vw, 64px));
+      overflow: hidden;
+      border: 1px solid rgba(232, 193, 95, 0.28);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(120% 140% at 0% 0%, var(--emerald-600) 0%, var(--emerald-800) 45%, var(--emerald-950) 100%);
+      box-shadow: var(--shadow-lg);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.07;
+    }
+
+    /* Strip ornamen emas Canva di kedua sisi kartu */
+    .cta-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        var(--ornament) left top / var(--orn) auto repeat-y,
+        var(--ornament) right top / var(--orn) auto repeat-y;
+      opacity: 0.6;
+    }
+
+    .cta-copy {
+      display: grid;
+      justify-items: inherit;
+      gap: 12px;
+    }
+
+    .cta-eyebrow {
+      color: var(--gold-300);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+    }
+
+    .cta-title {
+      font-size: clamp(26px, 3.4vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .cta-lead {
+      max-width: 46ch;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 15.5px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 14px;
+    }
+
+    /* HP: ornamen lebih ramping dan tombol selebar kartu agar label tidak terpotong dua baris */
+    @media (max-width: 479px) {
+      .cta-card { --orn: 18px; }
+
+      .cta-actions {
+        flex-direction: column;
+        align-self: stretch;
+      }
+
+      .cta-actions .btn { padding-inline: 20px; }
+    }
+
+    @media (min-width: 900px) {
+      .cta-card {
+        --orn: 44px;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .cta-actions {
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      position: relative;
+      isolation: isolate;
+      padding: 52px 0 44px;
+      border-top: 1px solid rgba(232, 193, 95, 0.2);
+      background: var(--emerald-950);
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.04;
+    }
+
+    .footer-inner {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .footer-logo { width: 64px; height: auto; }
+    .footer-arabic { width: min(70vw, 260px); height: auto; }
+
+    .footer-name {
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+    }
+
+    /* Efek sorot hanya untuk perangkat ber-mouse agar tidak "menempel" setelah diketuk di HP */
+    @media (hover: hover) {
+      .chip:not([aria-pressed="true"]):hover { border-color: var(--gold-500); }
+      .stop:not(.is-past) .stop-card:hover { transform: translateY(-2px); box-shadow: 0 24px 40px -26px rgba(3, 26, 19, 0.55); }
+      .next-jump:hover .icon { transform: translateX(3px); }
+    }
+
+    /* ---------- Animasi ---------- */
+    /* translate (bukan transform) supaya tidak bentrok dengan efek hover kartu */
+    .js [data-reveal] {
+      opacity: 0;
+      translate: 0 28px;
+      transition:
+        opacity 0.9s var(--ease-out) var(--delay, 0s),
+        translate 0.9s var(--ease-out) var(--delay, 0s);
+    }
+
+    .js [data-reveal].is-visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .js [data-reveal] {
+        opacity: 1;
+        translate: none;
+        transition: none;
+      }
+
+      .btn,
+      .chip,
+      .stop-card,
+      .trip-bar span,
+      .line-progress { transition: none; }
+
+      .btn:hover,
+      .stop-card:hover { transform: none; }
+
+      .stop.is-now .stop-node,
+      .today-node,
+      .stop.is-flash .stop-card { animation: none; }
+    }
+
+    /* ---------- Cetak ---------- */
+    @media print {
+      .nav,
+      .breadcrumb,
+      .toolbar,
+      .cta-card,
+      .footer,
+      .next-foot { display: none !important; }
+
+      body { background: #ffffff; }
+      .page-hero { padding: 0 0 16px; background: none; color: var(--ink); }
+      .page-hero::before,
+      .page-hero::after,
+      .journey::before { display: none; }
+      .page-title .text-gold { color: var(--emerald-800); -webkit-text-fill-color: var(--emerald-800); }
+      .page-lead { color: var(--ink-soft); }
+      .journey { margin: 0; padding: 0; }
+      .stop[hidden], .month[hidden] { display: grid !important; }
+      .stop-card { box-shadow: none; break-inside: avoid; }
+      .js [data-reveal] { opacity: 1; translate: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="divider" viewBox="672.4 3931.0 6847.1 330.1">
+      <path fill-rule="evenodd" transform="translate(-863.569 1213.15)" d="M5120,2882.85L4954.95,2717.8L4789.9,2882.85L4954.95,3047.89L5120,2882.85ZM3233.87,2838.29L3211.78,2920.73L4721.1,2949.69L4665.16,2882.85L4721.1,2816L3233.87,2838.29ZM6685.27,2927.4L6707.36,2844.97L5198.03,2816L5253.98,2882.85L5198.03,2949.69L6685.27,2927.4ZM6773.28,2846.23L6831.16,2847.34L6810.21,2925.53L6751.8,2926.41L6773.28,2846.23ZM6897.09,2848.61L6954.96,2849.72L6935.15,2923.66L6876.74,2924.53L6897.09,2848.61ZM7020.89,2850.98L7078.76,2852.09L7060.09,2921.79L7001.68,2922.66L7020.89,2850.98ZM7144.69,2853.36L7202.56,2854.47L7185.03,2919.91L7126.62,2920.79L7144.69,2853.36ZM3145.85,2919.46L3087.98,2918.35L3108.93,2840.16L3167.34,2839.28L3145.85,2919.46ZM7251.56,2918.92L8383.14,2901.96L8383.14,2877.13L7268.49,2855.73L7251.56,2918.92ZM3022.05,2917.09L2964.18,2915.97L2983.99,2842.03L3042.4,2841.16L3022.05,2917.09ZM2898.25,2914.71L2840.38,2913.6L2859.05,2843.91L2917.46,2843.03L2898.25,2914.71ZM2774.45,2912.33L2716.58,2911.22L2734.11,2845.78L2792.52,2844.9L2774.45,2912.33ZM2667.58,2846.78L1536,2863.73L1536,2888.57L2650.65,2909.96L2667.58,2846.78Z"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <path d="M8 2v4M16 2v4"/>
+      <rect width="18" height="18" x="3" y="4" rx="2"/>
+      <path d="M3 10h18"/>
+    </symbol>
+    <symbol id="i-train" viewBox="0 0 24 24">
+      <path d="M8 3h8a4 4 0 0 1 4 4v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a4 4 0 0 1 4-4Z"/>
+      <path d="M4 11h16M12 3v8M8 15h.01M16 15h.01M7 21l2-3M17 21l-2-3"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 6v6l4 2"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24">
+      <path d="M12 20h9"/>
+      <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+    </symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/>
+      <circle cx="12" cy="12" r="8"/>
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <path d="m7 10 5 5 5-5M12 15V3"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>
+    </symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24">
+      <path d="M4 22V4"/>
+      <path d="M4 4h13l-2.5 4.5L17 13H4"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 16v-4M12 8h.01"/>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="tentang-pondok.html">
+        <img src="aset/logo.png" width="240" height="228" alt="Logo Pondok Pesantren Al-Hidayah">
+        <span class="brand-name">AL HIDAYAH BOARDING SCHOOL</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Navigasi utama">
+        <a href="tentang-pondok.html">Beranda</a>
+        <a href="https://englishsubject-ophee.my.canva.site/al-hidayah-boarding-school#page-1">Kurikulum Pondok</a>
+        <a href="https://englishsubject-ophee.my.canva.site/al-hidayah-boarding-school#page-2">SPMB</a>
+        <a href="tentang-pondok.html#kontak">Kontak</a>
+        <span>FAQ</span>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero-content">
+        <p class="eyebrow" data-reveal>TAHUN AJARAN 2026/2027</p>
+        <h1 class="page-title" id="page-title" data-reveal><span class="text-gold">Kalender Akademik</span></h1>
+        <svg class="divider" aria-hidden="true" data-reveal><use href="#divider"/></svg>
+        <p class="page-lead" data-reveal>Rangkaian kegiatan Pondok Pesantren Al Hidayah dari STS Ganjil hingga Haflah Akhir Sanah, dibaca seperti perjalanan kereta: satu stasiun untuk satu kegiatan.</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-reveal>
+          <ol>
+            <li>
+              <a href="tentang-pondok.html">
+                <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
+                Beranda
+              </a>
+            </li>
+            <li>
+              <svg class="icon crumb-sep" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              <span aria-current="page">Kalender Akademik</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="journey" aria-label="Linimasa kegiatan">
+      <div class="container">
+        <!-- Papan dan penyaring dihitung dari tanggal hari ini, jadi baru ditampilkan oleh skrip -->
+        <div class="board" id="board" hidden>
+          <article class="next" aria-labelledby="next-title">
+            <p class="next-label">
+              <svg class="icon" aria-hidden="true"><use href="#i-train"/></svg>
+              <span id="next-label">Pemberhentian berikutnya</span>
+            </p>
+            <div class="next-tags" id="next-tags"></div>
+            <h2 class="next-title" id="next-title">Memuat…</h2>
+            <p class="next-when" id="next-when"></p>
+            <p class="next-note" id="next-note" hidden></p>
+            <div class="next-foot">
+              <span class="next-count" id="next-count"></span>
+              <button class="next-jump" type="button" id="next-jump">
+                Lihat di linimasa
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+            <p class="next-after" id="next-after" hidden></p>
+          </article>
+
+          <aside class="trip" aria-labelledby="trip-title">
+            <h2 class="trip-title" id="trip-title">Perjalanan Tahun Ajaran</h2>
+            <div class="trip-bar" aria-hidden="true"><span id="trip-bar"></span></div>
+            <p class="trip-text" id="trip-text"></p>
+            <h3 class="trip-sub">Agenda utama berikutnya</h3>
+            <ol class="trip-list" id="trip-list"></ol>
+          </aside>
+        </div>
+
+        <div class="toolbar" id="toolbar" hidden>
+          <div class="filters" role="group" aria-label="Saring berdasarkan jenis kegiatan">
+            <button class="chip" type="button" data-filter="semua" aria-pressed="true">Semua <span class="chip-count"></span></button>
+            <button class="chip" type="button" data-filter="ujian" aria-pressed="false" style="--c: var(--cat-ujian)"><span class="dot" aria-hidden="true"></span>Ujian <span class="chip-count"></span></button>
+            <button class="chip" type="button" data-filter="kegiatan" aria-pressed="false" style="--c: var(--cat-kegiatan)"><span class="dot" aria-hidden="true"></span>Kegiatan &amp; Lomba <span class="chip-count"></span></button>
+            <button class="chip" type="button" data-filter="organisasi" aria-pressed="false" style="--c: var(--cat-organisasi)"><span class="dot" aria-hidden="true"></span>Organisasi Santri <span class="chip-count"></span></button>
+            <button class="chip" type="button" data-filter="libur" aria-pressed="false" style="--c: var(--cat-libur)"><span class="dot" aria-hidden="true"></span>Libur <span class="chip-count"></span></button>
+          </div>
+          <div class="tools">
+            <label class="switch">
+              <input type="checkbox" role="switch" id="hide-past">
+              <span class="switch-track" aria-hidden="true"></span>
+              Sembunyikan yang telah lewat
+            </label>
+            <button class="btn btn--outline btn--sm" type="button" id="jump-today">
+              <svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg>
+              Hari ini
+            </button>
+            <button class="btn btn--outline btn--sm" type="button" id="save-ics" title="Unduh berkas .ics untuk Google Calendar, Apple Calendar, atau Outlook">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Simpan ke kalender
+            </button>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <!--
+          Menambah kegiatan: salin satu <li class="stop"> ke bulan yang sesuai (urut tanggal), lalu
+          sesuaikan data-cat (ujian / kegiatan / organisasi / libur), data-start dan data-end
+          (format TTTT-BB-HH; data-end sama dengan data-start untuk kegiatan sehari), tanggal di
+          .stop-date, tag, judul, keterangan tanggal, dan catatan. Tambahkan kelas is-major beserta
+          tag "Agenda utama" untuk kegiatan besar. Status, jumlah, dan papan dihitung otomatis.
+        -->
+        <div class="line" id="line">
+          <span class="line-progress" aria-hidden="true"></span>
+
+          <section class="month" aria-labelledby="bulan-2026-09">
+            <h2 class="month-title" id="bulan-2026-09">September 2026 <span class="month-count">4 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop is-major" data-cat="ujian" data-start="2026-09-14" data-end="2026-09-21">
+                <time class="stop-date" datetime="2026-09-14" aria-hidden="true"><b>14</b>Sep</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span><span class="tag tag--major">Agenda utama</span></div>
+                  <h3 class="stop-title">STS Ganjil</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>14–21 September 2026</p>
+                  <p class="stop-note">Biaya Rp200.000 per santri. Evaluasi: kartu ujian dan lembar jawaban diberi kode, satu ruangan diacak antarkelas (contoh: kelas 6 dengan kelas 1).</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="kegiatan" data-start="2026-09-21" data-end="2026-09-22">
+                <time class="stop-date" datetime="2026-09-21" aria-hidden="true"><b>21</b>Sep</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span></div>
+                  <h3 class="stop-title">Penyuluhan Kesehatan Bahaya Rokok</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>21–22 September 2026</p>
+                  <p class="stop-note">Narasumber dari Dinas Kesehatan Kota Depok. Kuota terbatas untuk 20 santri tingkat MTs.</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="kegiatan" data-start="2026-09-23" data-end="2026-09-23">
+                <time class="stop-date" datetime="2026-09-23" aria-hidden="true"><b>23</b>Sep</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span></div>
+                  <h3 class="stop-title">CKG</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>23 September 2026</p>
+                  <p class="stop-note">Diselenggarakan oleh Puskesmas RJB dan diikuti seluruh santri HBS.</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="libur" data-start="2026-09-24" data-end="2026-09-24">
+                <time class="stop-date" datetime="2026-09-24" aria-hidden="true"><b>24</b>Sep</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-moon"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--libur">Libur</span></div>
+                  <h3 class="stop-title">Refreshing Santri</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>24 September 2026</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="month" aria-labelledby="bulan-2026-10">
+            <h2 class="month-title" id="bulan-2026-10">Oktober 2026 <span class="month-count">4 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop" data-cat="kegiatan" data-start="2026-10-20" data-end="2026-10-20">
+                <time class="stop-date" datetime="2026-10-20" aria-hidden="true"><b>20</b>Okt</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span></div>
+                  <h3 class="stop-title">Lomba Pidato Bahasa Arab &amp; Inggris</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>20 Oktober 2026</p>
+                  <p class="stop-note">Sekaligus persiapan menuju Aksioma.</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="kegiatan" data-start="2026-10-21" data-end="2026-10-21">
+                <time class="stop-date" datetime="2026-10-21" aria-hidden="true"><b>21</b>Okt</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span></div>
+                  <h3 class="stop-title">Lomba Cerdas Cermat</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>21 Oktober 2026</p>
+                </article>
+              </li>
+              <li class="stop is-major" data-cat="kegiatan" data-start="2026-10-22" data-end="2026-10-22">
+                <time class="stop-date" datetime="2026-10-22" aria-hidden="true"><b>22</b>Okt</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span><span class="tag tag--major">Agenda utama</span></div>
+                  <h3 class="stop-title">Upacara Hari Santri Nasional &amp; Penyerahan Hadiah</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>22 Oktober 2026</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="kegiatan" data-start="2026-10-22" data-end="2026-10-22">
+                <time class="stop-date" datetime="2026-10-22" aria-hidden="true"><b>22</b>Okt</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span></div>
+                  <h3 class="stop-title">Seminar Kedisiplinan</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>22 Oktober 2026</p>
+                  <p class="stop-note">Iuran Rp150.000 per santri untuk kegiatan aksi dan lainnya. Anggaran maksimal Rp5.000.000.</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="month" aria-labelledby="bulan-2026-11">
+            <h2 class="month-title" id="bulan-2026-11">November 2026 <span class="month-count">2 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop is-major" data-cat="ujian" data-start="2026-11-16" data-end="2026-11-24">
+                <time class="stop-date" datetime="2026-11-16" aria-hidden="true"><b>16</b>Nov</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span><span class="tag tag--major">Agenda utama</span></div>
+                  <h3 class="stop-title">Ujian Tahsin &amp; Tahfidz (SAS Ganjil)</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>16–24 November 2026</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="ujian" data-start="2026-11-23" data-end="2026-11-28">
+                <time class="stop-date" datetime="2026-11-23" aria-hidden="true"><b>23</b>Nov</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span></div>
+                  <h3 class="stop-title">Ujian Syafahi</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>23–28 November 2026</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="month" aria-labelledby="bulan-2026-12">
+            <h2 class="month-title" id="bulan-2026-12">Desember 2026 <span class="month-count">6 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop" data-cat="ujian" data-start="2026-12-01" data-end="2026-12-09">
+                <time class="stop-date" datetime="2026-12-01" aria-hidden="true"><b>1</b>Des</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span></div>
+                  <h3 class="stop-title">Ujian Tahriri</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>1–9 Desember 2026</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="organisasi" data-start="2026-12-10" data-end="2026-12-10">
+                <time class="stop-date" datetime="2026-12-10" aria-hidden="true"><b>10</b>Des</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--organisasi">Organisasi Santri</span></div>
+                  <h3 class="stop-title">Persiapan LPJ MUTHOHA</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>10 Desember 2026</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="organisasi" data-start="2026-12-11" data-end="2026-12-11">
+                <time class="stop-date" datetime="2026-12-11" aria-hidden="true"><b>11</b>Des</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--organisasi">Organisasi Santri</span></div>
+                  <h3 class="stop-title">LPJ Disaksikan Guru</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>11 Desember 2026</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="organisasi" data-start="2026-12-12" data-end="2026-12-12">
+                <time class="stop-date" datetime="2026-12-12" aria-hidden="true"><b>12</b>Des</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--organisasi">Organisasi Santri</span></div>
+                  <h3 class="stop-title">Kampanye</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>12 Desember 2026</p>
+                </article>
+              </li>
+              <li class="stop is-major" data-cat="organisasi" data-start="2026-12-15" data-end="2026-12-15">
+                <time class="stop-date" datetime="2026-12-15" aria-hidden="true"><b>15</b>Des</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--organisasi">Organisasi Santri</span><span class="tag tag--major">Agenda utama</span></div>
+                  <h3 class="stop-title">Pelantikan MUNTHOHA</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>15 Desember 2026</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="organisasi" data-start="2026-12-17" data-end="2026-12-18">
+                <time class="stop-date" datetime="2026-12-17" aria-hidden="true"><b>17</b>Des</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--organisasi">Organisasi Santri</span></div>
+                  <h3 class="stop-title">LDKS</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>17–18 Desember 2026</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="month" aria-labelledby="bulan-2027-02">
+            <h2 class="month-title" id="bulan-2027-02">Februari 2027 <span class="month-count">1 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop is-major" data-cat="libur" data-start="2027-02-28" data-end="2027-03-14">
+                <time class="stop-date" datetime="2027-02-28" aria-hidden="true"><b>28</b>Feb</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-moon"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--libur">Libur</span><span class="tag tag--major">Agenda utama</span></div>
+                  <h3 class="stop-title">Libur Hari Raya Idul Fitri</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>28 Februari – 14 Maret 2027</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="month" aria-labelledby="bulan-2027-03">
+            <h2 class="month-title" id="bulan-2027-03">Maret 2027 <span class="month-count">1 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop" data-cat="ujian" data-start="2027-03-29" data-end="2027-04-04">
+                <time class="stop-date" datetime="2027-03-29" aria-hidden="true"><b>29</b>Mar</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span></div>
+                  <h3 class="stop-title">STS Genap — Mapel Reguler</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>29 Maret – 4 April 2027</p>
+                  <p class="stop-note">Berbarengan dengan AM Aliyah.</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="month" aria-labelledby="bulan-2027-04">
+            <h2 class="month-title" id="bulan-2027-04">April 2027 <span class="month-count">4 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop" data-cat="ujian" data-start="2027-04-05" data-end="2027-04-08">
+                <time class="stop-date" datetime="2027-04-05" aria-hidden="true"><b>5</b>Apr</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span></div>
+                  <h3 class="stop-title">STS Genap — Pelajaran Diniyyah</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>5–8 April 2027</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="kegiatan" data-start="2027-04-08" data-end="2027-04-10">
+                <time class="stop-date" datetime="2027-04-08" aria-hidden="true"><b>8</b>Apr</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span></div>
+                  <h3 class="stop-title">Pembekalan Kelas 6</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>8–10 April 2027</p>
+                </article>
+              </li>
+              <li class="stop is-major" data-cat="kegiatan" data-start="2027-04-11" data-end="2027-04-25">
+                <time class="stop-date" datetime="2027-04-11" aria-hidden="true"><b>11</b>Apr</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span><span class="tag tag--major">Agenda utama</span></div>
+                  <h3 class="stop-title">PPM</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>11–25 April 2027</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="kegiatan" data-start="2027-04-26" data-end="2027-05-01">
+                <time class="stop-date" datetime="2027-04-26" aria-hidden="true"><b>26</b>Apr</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span></div>
+                  <h3 class="stop-title">Fathul Kutub</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>26 April – 1 Mei 2027</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="month" aria-labelledby="bulan-2027-05">
+            <h2 class="month-title" id="bulan-2027-05">Mei 2027 <span class="month-count">5 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop is-major" data-cat="ujian" data-start="2027-05-12" data-end="2027-05-12">
+                <time class="stop-date" datetime="2027-05-12" aria-hidden="true"><b>12</b>Mei</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span><span class="tag tag--major">Agenda utama</span></div>
+                  <h3 class="stop-title">Ujian Tahfidz (PAT Genap)</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>12 Mei 2027</p>
+                </article>
+              </li>
+              <li class="stop is-major" data-cat="libur" data-start="2027-05-16" data-end="2027-05-18">
+                <time class="stop-date" datetime="2027-05-16" aria-hidden="true"><b>16</b>Mei</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-moon"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--libur">Libur</span><span class="tag tag--major">Agenda utama</span><span class="tag tag--tentatif">Tentatif</span></div>
+                  <h3 class="stop-title">Idul Adha</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>16–18 Mei 2027 (perkiraan)</p>
+                  <p class="stop-note">Tanggal menunggu keputusan pemerintah. Santri yang kelasnya berqurban tidak dibebankan biaya patungan lagi.</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="ujian" data-start="2027-05-19" data-end="2027-05-22">
+                <time class="stop-date" datetime="2027-05-19" aria-hidden="true"><b>19</b>Mei</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span></div>
+                  <h3 class="stop-title">Ujian Tahsin (PAT Genap)</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>19–22 Mei 2027</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="ujian" data-start="2027-05-24" data-end="2027-05-24">
+                <time class="stop-date" datetime="2027-05-24" aria-hidden="true"><b>24</b>Mei</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span></div>
+                  <h3 class="stop-title">Ujian Syafahi (PAT Genap)</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>24 Mei 2027</p>
+                </article>
+              </li>
+              <li class="stop" data-cat="ujian" data-start="2027-05-31" data-end="2027-05-31">
+                <time class="stop-date" datetime="2027-05-31" aria-hidden="true"><b>31</b>Mei</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--ujian">Ujian</span></div>
+                  <h3 class="stop-title">Ujian Tahriri (PAT Genap)</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>31 Mei 2027</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+
+          <section class="month" aria-labelledby="bulan-2027-06">
+            <h2 class="month-title" id="bulan-2027-06">Juni 2027 <span class="month-count">2 kegiatan</span></h2>
+            <ol class="stops">
+              <li class="stop" data-cat="kegiatan" data-start="2027-06-09" data-end="2027-06-26">
+                <time class="stop-date" datetime="2027-06-09" aria-hidden="true"><b>9</b>Jun</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span></div>
+                  <h3 class="stop-title">Persiapan Haflah</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>9–26 Juni 2027</p>
+                </article>
+              </li>
+              <li class="stop is-major" data-cat="kegiatan" data-start="2027-06-27" data-end="2027-06-27">
+                <time class="stop-date" datetime="2027-06-27" aria-hidden="true"><b>27</b>Jun</time>
+                <span class="stop-node" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></span>
+                <article class="stop-card">
+                  <div class="stop-meta"><span class="tag tag--kegiatan">Kegiatan &amp; Lomba</span><span class="tag tag--major">Agenda utama</span></div>
+                  <h3 class="stop-title">Haflah Akhir Sanah</h3>
+                  <p class="stop-when"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>27 Juni 2027</p>
+                </article>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <p class="empty" id="empty" hidden>Tidak ada kegiatan yang cocok dengan penyaring ini.</p>
+
+        <p class="source">
+          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+          Diringkas dari Notulensi Rapat Kepanitiaan, 12 Agustus 2026.
+        </p>
+
+        <aside class="cta-card" aria-labelledby="cta-title" data-reveal>
+          <div class="cta-copy">
+            <p class="cta-eyebrow">SPMB T.A 2027/2028</p>
+            <h2 class="cta-title" id="cta-title">Siap menjadi santri <span class="text-gold">Al Hidayah?</span></h2>
+            <p class="cta-lead">Kenali program pendidikan, fasilitas, beasiswa, dan rincian biaya pendaftaran santri baru dalam brosur SPMB.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn--gold" href="brosur-spmb-hbs-beranda.html">
+              LIHAT BROSUR SPMB
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://drive.google.com/file/d/17CDeq09qwbYQiCgmmJuTmJeNdhBHCMZz/view?usp=drive_link" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+              UNDUH PDF
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="aset/logo.png" width="240" height="228" alt="Logo Pondok Pesantren Al-Hidayah" loading="lazy">
+      <img class="footer-arabic" src="aset/kaligrafi.png" width="798" height="266" alt="معهد الهداية التربوي الإسلامي" lang="ar" loading="lazy">
+      <span class="footer-name">AL HIDAYAH BOARDING SCHOOL</span>
+    </div>
+  </footer>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Animasi muncul dipasang paling awal: jika ada skrip lain yang gagal, konten tetap tampil
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+          entry.target.style.setProperty("--delay", `${index * 0.08}s`);
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.1 });
+      revealItems.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Navbar: transparan di atas judul halaman, padat setelah digulir; menu lipat di HP
+    const nav = document.getElementById("nav");
+    const menu = document.getElementById("menu");
+    const menuToggle = document.getElementById("menu-toggle");
+    const setMenu = (open) => {
+      nav.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    };
+    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
+    });
+
+    // ---------- Kalender ----------
+    // Semua tanggal dihitung sebagai tengah malam UTC agar selisih hari tidak meleset oleh zona waktu.
+    // "Hari ini" mengikuti WIB (Asia/Jakarta), zona waktu pondok, di mana pun halaman dibuka.
+    const DAY = 86400000;
+    const toUTC = (iso) => {
+      const [y, m, d] = iso.split("-").map(Number);
+      return Date.UTC(y, m - 1, d);
+    };
+    const todayISO = (() => {
+      try {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      } catch (error) {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      }
+    })();
+    const today = toUTC(todayISO);
+    const daysFrom = (iso) => Math.round((toUTC(iso) - today) / DAY);
+    const formatDate = (iso, options) => new Date(toUTC(iso)).toLocaleDateString("id-ID", { ...options, timeZone: "UTC" });
+
+    const CATEGORIES = {
+      ujian: { label: "Ujian", icon: "i-pen" },
+      kegiatan: { label: "Kegiatan & Lomba", icon: "i-star" },
+      organisasi: { label: "Organisasi Santri", icon: "i-users" },
+      libur: { label: "Libur", icon: "i-moon" },
+    };
+
+    const line = document.getElementById("line");
+    const months = Array.from(line.querySelectorAll(".month"));
+    const stops = Array.from(line.querySelectorAll(".stop")).map((el) => ({
+      el,
+      cat: el.dataset.cat,
+      start: el.dataset.start,
+      end: el.dataset.end || el.dataset.start,
+      major: el.classList.contains("is-major"),
+      title: el.querySelector(".stop-title").textContent.trim(),
+      when: el.querySelector(".stop-when").textContent.trim(),
+      note: (el.querySelector(".stop-note") || { textContent: "" }).textContent.trim(),
+    }));
+
+    const svgIcon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+    // Status tiap stasiun: sudah dilalui, sedang berlangsung, atau akan datang
+    stops.forEach((stop) => {
+      const startIn = daysFrom(stop.start);
+      const endIn = daysFrom(stop.end);
+      stop.state = endIn < 0 ? "past" : startIn <= 0 ? "now" : "soon";
+      stop.startIn = startIn;
+      stop.endIn = endIn;
+      stop.el.classList.add(`is-${stop.state}`);
+
+      const badge = document.createElement("span");
+      badge.className = `status status--${stop.state}`;
+      if (stop.state === "past") {
+        badge.innerHTML = `${svgIcon("i-check")}Selesai`;
+      } else if (stop.state === "now") {
+        badge.textContent = endIn === 0 ? "Berakhir hari ini" : "Sedang berlangsung";
+      } else if (startIn <= 30) {
+        badge.textContent = startIn === 1 ? "Besok" : `${startIn} hari lagi`;
+      } else {
+        return;
+      }
+      stop.el.querySelector(".stop-meta").append(badge);
+    });
+
+    // Penanda "posisi hari ini" di antara stasiun yang sudah dan belum dilalui
+    const marker = document.createElement("li");
+    marker.className = "today";
+    marker.id = "hari-ini";
+    marker.tabIndex = -1;
+    marker.innerHTML = `
+      <span class="today-date" aria-hidden="true"><b>${formatDate(todayISO, { day: "numeric" })}</b>${formatDate(todayISO, { month: "short" }).replace(".", "")}</span>
+      <span class="today-node" aria-hidden="true"></span>
+      <p class="today-pill">${svgIcon("i-train")}<span>Posisi hari ini</span><strong>${formatDate(todayISO, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</strong></p>`;
+
+    const firstAhead = stops.find((stop) => stop.state !== "past");
+    if (!firstAhead) {
+      stops[stops.length - 1].el.after(marker);
+    } else {
+      const list = firstAhead.el.parentElement;
+      const isFirstInMonth = list.firstElementChild === firstAhead.el;
+      const sameMonth = firstAhead.start.slice(0, 7) === todayISO.slice(0, 7);
+      const previousMonth = list.closest(".month").previousElementSibling;
+      // Bulan tanpa kegiatan (mis. Januari): penanda diletakkan di ujung bulan sebelumnya
+      if (isFirstInMonth && !sameMonth && previousMonth && previousMonth.classList.contains("month")) {
+        previousMonth.querySelector(".stops").append(marker);
+      } else {
+        firstAhead.el.before(marker);
+      }
+    }
+
+    // Rel emas mengisi jalur dari awal hingga posisi hari ini
+    const updateProgress = () => {
+      const node = marker.querySelector(".today-node");
+      const top = line.getBoundingClientRect().top;
+      const box = node.getBoundingClientRect();
+      line.style.setProperty("--progress", `${Math.max(0, box.top + box.height / 2 - top - 10)}px`);
+    };
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => updateProgress()).observe(line);
+    } else {
+      window.addEventListener("resize", updateProgress);
+    }
+    updateProgress();
+
+    const scrollToEl = (el, block) => {
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block });
+    };
+
+    // ---------- Papan: pemberhentian berikutnya ----------
+    const ongoing = stops.filter((stop) => stop.state === "now");
+    const upcoming = stops.filter((stop) => stop.state === "soon");
+    const target = ongoing[0] || upcoming[0];
+    const tagHTML = (stop) => `<span class="tag tag--${stop.cat}">${CATEGORIES[stop.cat].label}</span>${stop.major ? '<span class="tag tag--major">Agenda utama</span>' : ""}`;
+
+    const nextTitle = document.getElementById("next-title");
+    const nextWhen = document.getElementById("next-when");
+    const nextNote = document.getElementById("next-note");
+    const nextCount = document.getElementById("next-count");
+    const nextAfter = document.getElementById("next-after");
+    const nextJump = document.getElementById("next-jump");
+
+    if (target) {
+      document.getElementById("next-label").textContent = target.state === "now" ? "Sedang berlangsung" : "Pemberhentian berikutnya";
+      document.getElementById("next-tags").innerHTML = tagHTML(target);
+      nextTitle.textContent = target.title;
+      nextWhen.innerHTML = `${svgIcon("i-calendar")}<span>${target.when}</span>`;
+      if (target.note) {
+        nextNote.textContent = target.note;
+        nextNote.hidden = false;
+      }
+
+      let count;
+      if (target.state === "now") {
+        count = target.endIn === 0 ? "Berakhir hari ini" : `Berakhir ${target.endIn} hari lagi`;
+      } else {
+        count = target.startIn === 1 ? "Besok" : `${target.startIn} hari lagi`;
+      }
+      nextCount.innerHTML = `${svgIcon("i-clock")}<span>${count}</span>`;
+
+      const follow = target.state === "now" ? (ongoing[1] || upcoming[0]) : upcoming[1];
+      if (follow) {
+        const prefix = follow.state === "now" ? "Juga berlangsung" : "Setelah itu";
+        nextAfter.innerHTML = `${prefix}: <strong></strong> · ${follow.when}`;
+        nextAfter.querySelector("strong").textContent = follow.title;
+        nextAfter.hidden = false;
+      }
+
+      nextJump.addEventListener("click", () => {
+        if (target.el.hidden) resetFilters();
+        scrollToEl(target.el, "center");
+        target.el.classList.remove("is-flash");
+        void target.el.offsetWidth;
+        target.el.classList.add("is-flash");
+      });
+    } else {
+      document.getElementById("next-label").textContent = "Perjalanan selesai";
+      nextTitle.textContent = "Tahun ajaran 2026/2027 telah selesai";
+      nextWhen.textContent = "Semua kegiatan pada kalender ini telah dilalui.";
+      nextCount.innerHTML = `${svgIcon("i-flag")}<span>Sampai di tujuan</span>`;
+      nextJump.hidden = true;
+    }
+
+    // ---------- Papan: perjalanan tahun ajaran ----------
+    const passed = stops.filter((stop) => stop.state === "past").length;
+    document.getElementById("trip-text").innerHTML = `<strong>${passed} dari ${stops.length}</strong> kegiatan telah dilalui`;
+    requestAnimationFrame(() => {
+      document.getElementById("trip-bar").style.setProperty("--p", `${Math.round((passed / stops.length) * 100)}%`);
+    });
+
+    const tripList = document.getElementById("trip-list");
+    const majorsAhead = stops.filter((stop) => stop.major && stop.state !== "past").slice(0, 3);
+    if (majorsAhead.length) {
+      majorsAhead.forEach((stop) => {
+        const item = document.createElement("li");
+        const left = stop.state === "now" ? "Berlangsung" : stop.startIn === 1 ? "Besok" : `${stop.startIn} hari`;
+        item.innerHTML = `
+          <span class="trip-day" aria-hidden="true"><b>${formatDate(stop.start, { day: "numeric" })}</b>${formatDate(stop.start, { month: "short" }).replace(".", "")}</span>
+          <span class="trip-name"></span>
+          <span class="trip-left">${left}</span>`;
+        item.querySelector(".trip-name").textContent = stop.title;
+        tripList.append(item);
+      });
+    } else {
+      tripList.outerHTML = '<p class="trip-empty">Semua agenda utama telah dilalui.</p>';
+    }
+
+    document.getElementById("board").hidden = false;
+
+    // ---------- Penyaring ----------
+    const toolbar = document.getElementById("toolbar");
+    const chips = Array.from(toolbar.querySelectorAll("[data-filter]"));
+    const hidePast = document.getElementById("hide-past");
+    const resultCount = document.getElementById("result-count");
+    const empty = document.getElementById("empty");
+    let activeFilter = "semua";
+
+    const applyFilters = () => {
+      let shown = 0;
+      stops.forEach((stop) => {
+        const hide = (activeFilter !== "semua" && stop.cat !== activeFilter) || (hidePast.checked && stop.state === "past");
+        stop.el.hidden = hide;
+        if (!hide) shown += 1;
+      });
+
+      months.forEach((month) => {
+        const visible = month.querySelectorAll(".stop:not([hidden])").length;
+        const hasMarker = month.contains(marker);
+        month.hidden = visible === 0 && !hasMarker;
+        month.querySelector(".month-title").hidden = visible === 0;
+        month.querySelector(".month-count").textContent = `${visible} kegiatan`;
+      });
+
+      chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.filter === activeFilter)));
+      resultCount.textContent = `Menampilkan ${shown} dari ${stops.length} kegiatan`;
+      empty.hidden = shown > 0;
+      requestAnimationFrame(updateProgress);
+    };
+
+    const resetFilters = () => {
+      activeFilter = "semua";
+      hidePast.checked = false;
+      applyFilters();
+    };
+
+    chips.forEach((chip) => {
+      const filter = chip.dataset.filter;
+      const total = filter === "semua" ? stops.length : stops.filter((stop) => stop.cat === filter).length;
+      chip.querySelector(".chip-count").textContent = String(total);
+      chip.addEventListener("click", () => {
+        activeFilter = filter;
+        applyFilters();
+      });
+    });
+
+    hidePast.addEventListener("change", applyFilters);
+
+    document.getElementById("jump-today").addEventListener("click", () => {
+      scrollToEl(marker, "center");
+      marker.focus({ preventScroll: true });
+    });
+
+    // ---------- Simpan ke kalender (.ics) ----------
+    const encoder = new TextEncoder();
+    const icsText = (text) => text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+    // Baris iCalendar maksimal 75 oktet: dilipat per karakter UTF-8 agar huruf tidak terbelah
+    const fold = (row) => {
+      const parts = [];
+      let current = "";
+      let bytes = 0;
+      for (const char of row) {
+        const size = encoder.encode(char).length;
+        if (bytes + size > 73) {
+          parts.push(current);
+          current = " ";
+          bytes = 1;
+        }
+        current += char;
+        bytes += size;
+      }
+      parts.push(current);
+      return parts.join("\r\n");
+    };
+    const compact = (iso) => iso.replace(/-/g, "");
+    const dayAfter = (iso) => new Date(toUTC(iso) + DAY).toISOString().slice(0, 10);
+
+    document.getElementById("save-ics").addEventListener("click", () => {
+      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const rows = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Al Hidayah Boarding School//Kalender Akademik 2026-2027//ID",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Kalender Akademik HBS 2026/2027",
+        "X-WR-TIMEZONE:Asia/Jakarta",
+      ];
+      stops.forEach((stop, index) => {
+        rows.push(
+          "BEGIN:VEVENT",
+          `UID:kalender-hbs-2026-2027-${index + 1}@alhidayahboardingschool`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;VALUE=DATE:${compact(stop.start)}`,
+          `DTEND;VALUE=DATE:${compact(dayAfter(stop.end))}`,
+          `SUMMARY:${icsText(stop.title)}`,
+          `DESCRIPTION:${icsText([CATEGORIES[stop.cat].label, stop.when, stop.note].filter(Boolean).join(" · "))}`,
+          `CATEGORIES:${icsText(CATEGORIES[stop.cat].label)}`,
+          "TRANSP:TRANSPARENT",
+          "END:VEVENT"
+        );
+      });
+      rows.push("END:VCALENDAR");
+
+      const blob = new Blob([rows.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "kalender-akademik-hbs-2026-2027.ics";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    applyFilters();
+    toolbar.hidden = false;
+  </script>
+</body>
+</html>

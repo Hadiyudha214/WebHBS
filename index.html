@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BERANDA | AL HIDAYAH BOARDING SCHOOL</title>
+  <meta name="description" content="Pondok Pesantren Al Hidayah - Membina Peserta Didik Menjadi Santri Mandiri &amp; Berkarakter">
+  <meta name="theme-color" content="#062419">
+  <meta property="og:title" content="PONDOK PESANTREN AL HIDAYAH">
+  <meta property="og:description" content="Membina Peserta Didik Menjadi Santri Mandiri &amp; Berkarakter">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="logo.png">
+
+  <!-- Penanda JS dipasang sedini mungkin: animasi muncul hanya aktif bila JS berjalan -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Foto latar "Sejarah Singkat": folder foto/ harus ikut diunggah bersama file ini */
+      --photo-1: url("santri-putra.jpg.jpeg");
+      --photo-2: url("santri-putri.jpg.jpeg");
+      --ornament: url("ornamen.png");
+      --pattern: url("pola-emas.png");
+      --pattern-gold: url("aset/pola-emas.png");
+
+      --emerald-950: #031a13;
+      --emerald-900: #062419;
+      --emerald-850: #082d20;
+      --emerald-800: #0b3a2a;
+      --emerald-700: #0f4a36;
+      --emerald-600: #156044;
+      --gold-300: #f2d488;
+      --gold-400: #e8c15f;
+      --gold-500: #d4a43c;
+      --ivory: #fbf8f1;
+      --cream: #fbf1d8;
+      --ink: #0f2019;
+      --ink-soft: #52625a;
+      --line: #ebe3cf;
+
+      --gold-gradient: linear-gradient(135deg, #f8e7b0 0%, #e8c15f 40%, #c9952f 75%, #f2d488 100%);
+      --btn-gold: linear-gradient(135deg, #f7dc8c 0%, #e6ba57 50%, #cf9a36 100%);
+      --ease-out: cubic-bezier(0.2, 0.65, 0.2, 1);
+
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+
+      --radius: 20px;
+      --radius-lg: 28px;
+      --shadow-lg: 0 30px 60px -24px rgba(3, 26, 19, 0.45);
+      --nav-h: 72px;
+      --gutter: clamp(20px, 5vw, 40px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      /* Navbar fixed: anchor (#kontak) tidak boleh tertutup navbar */
+      scroll-padding-top: calc(var(--nav-h) + 8px);
+    }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img, video, iframe { display: block; max-width: 100%; }
+
+    h1, h2, p { margin: 0; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2 * var(--gutter), 1180px);
+      margin-inline: auto;
+    }
+
+    .text-gold {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Garis hias emas dari versi Canva (viewBox berasio 6847 : 330) */
+    .divider {
+      --w: 150px;
+      display: block;
+      flex: none;
+      width: var(--w);
+      height: calc(var(--w) / 20.74);
+      fill: currentColor;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 30px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 999px;
+      font: 700 15px/1.2 var(--font-sans);
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn--gold {
+      background: var(--btn-gold);
+      color: #1d1503;
+      box-shadow: 0 14px 30px -12px rgba(207, 154, 54, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn--gold:hover { box-shadow: 0 20px 36px -12px rgba(207, 154, 54, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+
+    /* Kilau yang menyapu tombol saat disorot */
+    .btn--gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.7s ease;
+    }
+
+    .btn--gold:hover::after { transform: translateX(120%); }
+
+    .btn--emerald {
+      background: var(--emerald-800);
+      color: #ffffff;
+      box-shadow: 0 16px 32px -16px rgba(3, 26, 19, 0.85);
+    }
+
+    .btn--emerald:hover { background: var(--emerald-700); }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ---------- Navbar ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: var(--nav-h);
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(3, 26, 19, 0.6), rgba(3, 26, 19, 0));
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .nav.is-scrolled,
+    .nav.is-open {
+      background: rgba(6, 36, 25, 0.86);
+      box-shadow: 0 1px 0 rgba(232, 193, 95, 0.18), 0 14px 30px -18px rgba(0, 0, 0, 0.6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      backdrop-filter: blur(14px) saturate(1.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-name {
+      max-width: 13em;
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.14em;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .menu a,
+    .menu span {
+      position: relative;
+      padding: 10px 14px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* FAQ memang bukan tautan di versi Canva */
+    .menu span { color: rgba(255, 255, 255, 0.5); cursor: default; }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold-400);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .menu a:hover { color: #ffffff; }
+    .menu a[aria-current="page"] { color: var(--gold-300); }
+    .menu a:hover::after,
+    .menu a[aria-current="page"]::after { transform: scaleX(1); }
+
+    .menu-toggle {
+      display: none;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .bars,
+    .bars::before,
+    .bars::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .bars { position: relative; }
+
+    .bars::before,
+    .bars::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .bars::before { top: -6px; }
+    .bars::after { top: 6px; }
+    .nav.is-open .bars { background-color: transparent; }
+    .nav.is-open .bars::before { transform: translateY(6px) rotate(45deg); }
+    .nav.is-open .bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+    @media (max-width: 979px) {
+      .menu-toggle { display: grid; }
+
+      .menu {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px var(--gutter) 22px;
+        border-bottom: 1px solid rgba(232, 193, 95, 0.2);
+        background: rgba(6, 36, 25, 0.97);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      }
+
+      .nav.is-open .menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .menu a,
+      .menu span {
+        padding: 15px 2px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 17px;
+      }
+
+      .menu a::after { display: none; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: center;
+      min-height: 620px;
+      min-height: max(620px, 100vh);
+      min-height: max(620px, 100svh);
+      padding: calc(var(--nav-h) + 32px) 0 150px;
+      overflow: hidden;
+      background: var(--emerald-900);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(110% 85% at 50% 42%, rgba(3, 26, 19, 0.2) 0%, rgba(3, 26, 19, 0.62) 70%, rgba(3, 26, 19, 0.88) 100%),
+        linear-gradient(180deg, rgba(3, 26, 19, 0.55) 0%, rgba(3, 26, 19, 0.2) 38%, rgba(3, 26, 19, 0.9) 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 900px auto repeat;
+      opacity: 0.04;
+    }
+
+    .hero-content {
+      display: grid;
+      justify-items: center;
+    }
+
+    .hero-arabic {
+      width: min(76vw, 430px);
+      height: auto;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.5));
+    }
+
+    .hero-title {
+      display: grid;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .hero-title-top {
+      /* padding-left mengimbangi letter-spacing di huruf terakhir agar tetap di tengah */
+      padding-left: 0.42em;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(13px, 1.9vw, 18px);
+      letter-spacing: 0.42em;
+    }
+
+    .hero-title-main {
+      font-size: clamp(44px, 11vw, 122px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      /* huruf rapat membuat "AL HIDAYAH" terbaca menyatu tanpa spasi lebih */
+      word-spacing: 0.14em;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    }
+
+    .hero .divider {
+      --w: clamp(120px, 22vw, 220px);
+      margin: 22px 0 18px;
+      color: var(--gold-400);
+    }
+
+    .hero-tagline {
+      max-width: 30ch;
+      margin-bottom: 34px;
+      color: rgba(255, 255, 255, 0.94);
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2.5vw, 29px);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.45;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .sound {
+      position: absolute;
+      right: var(--gutter);
+      bottom: 124px;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      background: rgba(3, 26, 19, 0.45);
+      color: #ffffff;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: background-color 0.2s ease;
+    }
+
+    .sound:hover { background: rgba(3, 26, 19, 0.75); }
+    .sound svg { width: 22px; height: 22px; fill: currentColor; }
+    .sound[aria-pressed="true"] .icon-muted,
+    .sound[aria-pressed="false"] .icon-on { display: none; }
+
+    /* ---------- Angka (kartu menumpang di bawah hero) ---------- */
+    .stats-section {
+      position: relative;
+      z-index: 2;
+      margin-top: -96px;
+      padding-bottom: clamp(56px, 8vw, 96px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      margin-block: 0;
+      padding: 0;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(232, 193, 95, 0.28);
+      list-style: none;
+    }
+
+    .stat {
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      gap: 14px;
+      padding: 28px 12px 26px;
+      text-align: center;
+    }
+
+    .stat:nth-child(even) { border-left: 1px solid var(--line); }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+
+    .stat-icon {
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--emerald-600), var(--emerald-900));
+      color: var(--gold-400);
+      box-shadow: 0 12px 24px -12px rgba(3, 26, 19, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .stat-icon svg,
+    .stat-icon img { width: auto; height: 30px; fill: currentColor; }
+
+    .stat-text { display: grid; gap: 4px; }
+
+    .stat-num {
+      color: var(--emerald-800);
+      font-size: clamp(30px, 3.4vw, 44px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-num .plus { color: var(--gold-500); }
+
+    .stat-label {
+      color: var(--ink-soft);
+      font-size: clamp(13px, 1.2vw, 15px);
+      font-weight: 600;
+    }
+
+    @media (min-width: 820px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+      .stat { padding: 34px 16px 32px; }
+      .stat:nth-child(n) { border-top: 0; border-left: 0; }
+      .stat + .stat { border-left: 1px solid var(--line); }
+    }
+
+    /* ---------- Sejarah Singkat dengan latar dua foto santri ---------- */
+    .history {
+      position: relative;
+      /* Memotong lapisan foto fixed agar hanya tampil di bagian ini (andal juga di iOS) */
+      clip-path: inset(0);
+      padding: 46vh 0 clamp(72px, 10vw, 120px);
+      background: var(--emerald-900);
+      color: #ffffff;
+    }
+
+    .history-photos {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      /* tinggi tetap agar foto tidak meloncat saat bilah alamat HP muncul/hilang */
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    .history-photos::before,
+    .history-photos::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--photo-1) center 78% / cover no-repeat;
+    }
+
+    .history-photos::after {
+      background: var(--photo-2) center 70% / cover no-repeat;
+      animation: photo-fade 14s ease-in-out infinite;
+    }
+
+    @keyframes photo-fade {
+      0%, 40% { opacity: 0; }
+      50%, 90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Gelap di belakang teks, terang di bagian foto */
+    .history::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(3, 26, 19, 0.55) 0, rgba(3, 26, 19, 0) 120px),
+        linear-gradient(180deg, rgba(3, 26, 19, 0.12) 0, rgba(3, 26, 19, 0.3) 34vh, rgba(3, 26, 19, 0.86) 58vh, rgba(3, 26, 19, 0.92) 100%);
+    }
+
+    .history-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+    }
+
+    .history-card {
+      padding: clamp(26px, 4vw, 52px);
+      border: 1px solid rgba(232, 193, 95, 0.24);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(8, 45, 32, 0.84), rgba(3, 26, 19, 0.8));
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .history .divider {
+      margin: 18px 0 28px;
+      color: var(--gold-400);
+    }
+
+    .history-card p {
+      margin-bottom: 1.1em;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: clamp(15px, 1.25vw, 16.5px);
+      line-height: 1.85;
+    }
+
+    .history-card p:last-child { margin-bottom: 0; }
+
+    .history-card p:first-of-type::first-letter {
+      float: left;
+      margin: 8px 12px 0 0;
+      color: var(--gold-400);
+      font-family: var(--font-serif);
+      font-size: 66px;
+      font-weight: 700;
+      line-height: 0.8;
+    }
+
+    @media (min-width: 640px) {
+      .history-card p { text-align: justify; }
+    }
+
+    @media (min-width: 1024px) {
+      .history { padding: clamp(110px, 12vw, 170px) 0; }
+
+      .history::before {
+        background:
+          linear-gradient(180deg, rgba(3, 26, 19, 0.55) 0, rgba(3, 26, 19, 0) 140px, rgba(3, 26, 19, 0) calc(100% - 140px), rgba(3, 26, 19, 0.55) 100%),
+          linear-gradient(90deg, rgba(3, 26, 19, 0.15) 0%, rgba(3, 26, 19, 0.3) 36%, rgba(3, 26, 19, 0.82) 62%, rgba(3, 26, 19, 0.9) 100%);
+      }
+
+      /* Kolom kiri sengaja kosong: jendela untuk foto latar */
+      .history-layout { grid-template-columns: 5fr 7fr; }
+      .history-card { grid-column: 2; }
+    }
+
+    /* ---------- Website resmi yayasan ---------- */
+    .yayasan { padding: clamp(64px, 9vw, 112px) 0 clamp(36px, 5vw, 56px); }
+
+    .yayasan-card {
+      --orn: 26px;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: clamp(44px, 6vw, 72px) calc(var(--orn) + clamp(18px, 5vw, 64px));
+      overflow: hidden;
+      border: 1px solid rgba(232, 193, 95, 0.28);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(120% 140% at 0% 0%, var(--emerald-600) 0%, var(--emerald-800) 45%, var(--emerald-950) 100%);
+      box-shadow: var(--shadow-lg);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .yayasan-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.07;
+    }
+
+    /* Strip ornamen emas Canva di kedua sisi kartu */
+    .yayasan-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        var(--ornament) left top / var(--orn) auto repeat-y,
+        var(--ornament) right top / var(--orn) auto repeat-y;
+      opacity: 0.6;
+    }
+
+    .yayasan-title {
+      font-size: clamp(24px, 3.4vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    /* Baris kedua sendiri agar tidak terpotong di antara "AL" dan "HIDAYAH" */
+    .yayasan-title .text-gold { display: block; }
+    .nowrap { white-space: nowrap; }
+
+    @media (min-width: 900px) {
+      .yayasan-card {
+        --orn: 44px;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .yayasan-card .btn { flex: none; }
+    }
+
+    /* ---------- Visi & Misi ---------- */
+    .vm { padding: clamp(36px, 5vw, 56px) 0 clamp(80px, 11vw, 136px); }
+
+    .vm-grid {
+      display: grid;
+      gap: clamp(36px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .vm-title {
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 4.2vw, 52px);
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .vm .divider {
+      margin: 16px 0 28px;
+      color: var(--gold-500);
+    }
+
+    .visi-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(34px, 4.5vw, 56px);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, var(--emerald-600) 0%, var(--emerald-800) 45%, var(--emerald-950) 100%);
+      box-shadow: var(--shadow-lg);
+      color: #ffffff;
+    }
+
+    .visi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 600px auto repeat;
+      opacity: 0.07;
+    }
+
+    .visi-card .vm-title { color: var(--gold-300); }
+    .visi-card .divider { color: var(--gold-400); }
+
+    .visi-mark {
+      position: absolute;
+      top: 26px;
+      right: 28px;
+      z-index: -1;
+      width: clamp(84px, 10vw, 130px);
+      height: auto;
+      color: var(--gold-400);
+      opacity: 0.16;
+    }
+
+    .visi-text {
+      color: rgba(255, 255, 255, 0.95);
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.1vw, 26px);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .misi-list {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: misi;
+    }
+
+    .misi-list li {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      padding: 24px 24px 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      box-shadow: 0 12px 28px -20px rgba(3, 26, 19, 0.4);
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.6;
+      counter-increment: misi;
+    }
+
+    .misi-list li::before {
+      content: counter(misi, decimal-leading-zero);
+      width: max-content;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      /* Playfair bawaannya angka gaya lama ("o1"); pakai angka tegak */
+      font-variant-numeric: lining-nums;
+    }
+
+    .misi-list li:hover {
+      border-color: rgba(212, 164, 60, 0.55);
+      box-shadow: 0 24px 40px -24px rgba(3, 26, 19, 0.5);
+      transform: translateY(-4px);
+    }
+
+    @media (min-width: 640px) {
+      .misi-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 960px) {
+      .vm-grid { grid-template-columns: 5fr 7fr; }
+      /* Visi tetap terlihat selagi daftar Misi digulir */
+      .visi-card { position: sticky; top: calc(var(--nav-h) + 28px); }
+    }
+
+    /* ---------- Judul dengan garis hias kiri-kanan ---------- */
+    .ornate-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2vw, 24px);
+      margin-bottom: clamp(36px, 5vw, 56px);
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .ornate-title .divider {
+      --w: clamp(40px, 14vw, 200px);
+      color: var(--gold-500);
+    }
+
+    .ornate-title--light { color: #ffffff; }
+    .ornate-title--light .divider { color: var(--gold-400); }
+
+    /* ---------- Berita terkini ---------- */
+    .news {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(72px, 10vw, 128px) 0;
+      background: linear-gradient(180deg, var(--cream) 0%, #f6e5ba 100%);
+    }
+
+    .news::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern-gold) center / 900px auto repeat;
+      opacity: 0.11;
+    }
+
+    .news-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .news-card {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: clamp(16px, 2.4vw, 28px);
+      align-items: center;
+      padding: clamp(12px, 1.6vw, 18px);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      box-shadow: 0 26px 50px -30px rgba(91, 64, 8, 0.55), 0 0 0 1px rgba(212, 164, 60, 0.2);
+    }
+
+    .news-card:hover { transform: translateY(-4px); }
+
+    .news-media {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .news-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .news-card:hover .news-media img { transform: scale(1.06); }
+
+    /* Foto lanskap pramuka: fokus ke santri dan pialanya */
+    .news-media--focus img { object-position: 57% 50%; }
+
+    .news-card p {
+      color: var(--ink);
+      font-size: clamp(15px, 1.4vw, 17px);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .news-card p::before {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 3px;
+      margin-bottom: 16px;
+      border-radius: 3px;
+      background: var(--gold-gradient);
+    }
+
+    .news-more {
+      display: flex;
+      justify-content: center;
+      margin-top: clamp(36px, 5vw, 52px);
+    }
+
+    @media (min-width: 900px) {
+      .news-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    /* ---------- Kunjungi kami ---------- */
+    .visit {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(72px, 10vw, 128px) 0;
+      background: radial-gradient(90% 70% at 50% 30%, var(--emerald-700) 0%, var(--emerald-850) 55%, var(--emerald-950) 100%);
+      color: #ffffff;
+    }
+
+    .visit::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 900px auto repeat;
+      opacity: 0.05;
+    }
+
+    .map-card {
+      max-width: 980px;
+      margin-inline: auto;
+      padding: 8px;
+      border-radius: calc(var(--radius-lg) + 8px);
+      background: linear-gradient(135deg, rgba(248, 231, 176, 0.55), rgba(201, 149, 47, 0.22) 50%, rgba(248, 231, 176, 0.45));
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
+    }
+
+    .map {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      border: 0;
+      border-radius: var(--radius-lg);
+      background: var(--emerald-800);
+    }
+
+    .visit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px 28px;
+      margin-top: clamp(32px, 4vw, 44px);
+    }
+
+    .social {
+      display: flex;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .social a {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(232, 193, 95, 0.28), 0 12px 24px -12px rgba(0, 0, 0, 0.6);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .social a:hover {
+      box-shadow: 0 0 0 3px var(--gold-400), 0 16px 28px -12px rgba(0, 0, 0, 0.6);
+      transform: translateY(-3px);
+    }
+
+    .social img { width: auto; height: 24px; }
+
+    @media (min-width: 768px) {
+      .map { aspect-ratio: 16 / 9; }
+
+      /* Strip ornamen emas di tepi layar, seperti bingkai di versi Canva */
+      .visit::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          var(--ornament) left top / 56px auto repeat-y,
+          var(--ornament) right top / 56px auto repeat-y;
+        opacity: 0.35;
+      }
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      position: relative;
+      isolation: isolate;
+      padding: 52px 0 44px;
+      border-top: 1px solid rgba(232, 193, 95, 0.2);
+      background: var(--emerald-950);
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.04;
+    }
+
+    .footer-inner {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .footer-logo { width: 64px; height: auto; }
+    .footer-arabic { width: min(70vw, 260px); height: auto; }
+
+    .footer-name {
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+    }
+
+    /* ---------- Animasi muncul saat digulir ---------- */
+    /* translate (bukan transform) supaya tidak bentrok dengan efek hover kartu */
+    .js [data-reveal] {
+      opacity: 0;
+      translate: 0 28px;
+      transition:
+        opacity 0.9s var(--ease-out) var(--delay, 0s),
+        translate 0.9s var(--ease-out) var(--delay, 0s),
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .js [data-reveal].is-visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .js [data-reveal] {
+        opacity: 1;
+        translate: none;
+        transition: none;
+      }
+
+      .btn,
+      .social a,
+      .news-media img { transition: none; }
+
+      .btn:hover,
+      .social a:hover,
+      .misi-list li:hover,
+      .news-card:hover,
+      .news-card:hover .news-media img { transform: none; }
+
+      /* Tanpa animasi: kedua foto tampil berdampingan dengan potongan miring */
+      .history-photos::after {
+        animation: none;
+        clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="divider" viewBox="672.4 3931.0 6847.1 330.1">
+      <path fill-rule="evenodd" transform="translate(-863.569 1213.15)" d="M5120,2882.85L4954.95,2717.8L4789.9,2882.85L4954.95,3047.89L5120,2882.85ZM3233.87,2838.29L3211.78,2920.73L4721.1,2949.69L4665.16,2882.85L4721.1,2816L3233.87,2838.29ZM6685.27,2927.4L6707.36,2844.97L5198.03,2816L5253.98,2882.85L5198.03,2949.69L6685.27,2927.4ZM6773.28,2846.23L6831.16,2847.34L6810.21,2925.53L6751.8,2926.41L6773.28,2846.23ZM6897.09,2848.61L6954.96,2849.72L6935.15,2923.66L6876.74,2924.53L6897.09,2848.61ZM7020.89,2850.98L7078.76,2852.09L7060.09,2921.79L7001.68,2922.66L7020.89,2850.98ZM7144.69,2853.36L7202.56,2854.47L7185.03,2919.91L7126.62,2920.79L7144.69,2853.36ZM3145.85,2919.46L3087.98,2918.35L3108.93,2840.16L3167.34,2839.28L3145.85,2919.46ZM7251.56,2918.92L8383.14,2901.96L8383.14,2877.13L7268.49,2855.73L7251.56,2918.92ZM3022.05,2917.09L2964.18,2915.97L2983.99,2842.03L3042.4,2841.16L3022.05,2917.09ZM2898.25,2914.71L2840.38,2913.6L2859.05,2843.91L2917.46,2843.03L2898.25,2914.71ZM2774.45,2912.33L2716.58,2911.22L2734.11,2845.78L2792.52,2844.9L2774.45,2912.33ZM2667.58,2846.78L1536,2863.73L1536,2888.57L2650.65,2909.96L2667.58,2846.78Z"/>
+    </symbol>
+    <symbol id="quote" viewBox="0 0 64 48">
+      <path fill="currentColor" d="M0 48V28C0 12.5 8.7 3 26 0l3 7C19.4 9.6 15 15.3 15 24h12v24H0zm35 0V28C35 12.5 43.7 3 61 0l3 7c-9.6 2.6-14 8.3-14 17h12v24H35z"/>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#beranda">
+        <img src="logo.png" width="240" height="228" alt="Logo Pondok Pesantren Al-Hidayah">
+        <span class="brand-name">AL HIDAYAH BOARDING SCHOOL</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Navigasi utama">
+        <a href="#beranda" aria-current="page">Beranda</a>
+        <a href="kurikulum-pondok.html">Kurikulum Pondok</a>
+        <a href="spmb.html">SPMB</a>
+        <a href="#kontak">Kontak</a>
+        <span>FAQ</span>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <video class="hero-video" id="hero-video" src="video-beranda.mp4" poster="video-beranda.jpg.jpeg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+
+      <div class="container hero-content">
+        <img class="hero-arabic" src="kaligrafi.png" width="798" height="266" alt="معهد الهداية التربوي الإسلامي" lang="ar" data-reveal>
+        <h1 class="hero-title" data-reveal style="--delay: 0.1s">
+          <span class="hero-title-top">PONDOK PESANTREN</span>
+          <span class="hero-title-main text-gold">AL HIDAYAH</span>
+        </h1>
+        <svg class="divider" aria-hidden="true" data-reveal style="--delay: 0.2s"><use href="#divider"/></svg>
+        <p class="hero-tagline" data-reveal style="--delay: 0.25s">"Membina Peserta Didik Menjadi Santri<br>Mandiri &amp; Berkarakter"</p>
+        <div data-reveal style="--delay: 0.35s">
+          <a class="btn btn--gold" href="spmb.html">DAFTAR SANTRI BARU➔</a>
+        </div>
+      </div>
+
+      <button class="sound" id="hero-sound" type="button" aria-pressed="false" aria-label="Suara video">
+        <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>
+      </button>
+    </section>
+
+    <section class="stats-section">
+      <ul class="container stats">
+        <li class="stat" data-reveal>
+          <span class="stat-icon">
+            <svg viewBox="16 12.5 32 39.1" width="25" height="30" aria-hidden="true">
+              <circle cx="32" cy="20.8" r="8.3"/>
+              <path d="M19,48.8v-9.9c-1.8,3-2.9,6.5-3,9.9H19z"/>
+              <path d="M39.9,33.5c-2.4-1.6-5.1-2.4-7.9-2.4c-2.8,0-5.5,0.8-7.9,2.4c4.1,0.3,6.8,1.5,7.9,2.1C33.1,35,35.8,33.8,39.9,33.5z"/>
+              <path d="M32.6,37.6C32.6,37.6,32.6,37.6,32.6,37.6C32.6,37.6,32.5,37.6,32.6,37.6C32.5,37.6,32.5,37.6,32.6,37.6c-0.2,0.1-0.3,0.1-0.4,0.1c0,0-0.1,0-0.1,0c-0.1,0-0.2,0-0.3,0c0,0-0.1,0-0.1,0c-0.1,0-0.2,0-0.2-0.1c-0.1,0-3.9-2.5-10.5-2v13.9c5.8-0.4,9.6,1.3,11,2.1c1.4-0.7,5.2-2.4,11-2.1V35.5C36.5,35.1,32.7,37.5,32.6,37.6z"/>
+              <path d="M45,48.8h3c-0.2-3.6-1.2-7-3-9.9V48.8z"/>
+            </svg>
+          </span>
+          <span class="stat-text">
+            <span class="stat-num"><span data-count="155">155</span></span>
+            <span class="stat-label">Santri</span>
+          </span>
+        </li>
+        <li class="stat" data-reveal style="--delay: 0.08s">
+          <span class="stat-icon">
+            <svg viewBox="50.4 27.8 153.2 193.6" width="24" height="30" aria-hidden="true">
+              <path transform="scale(0.4927 0.4927)" d="M170.979 148.422C165.796 145.796 160.201 143.84 154.803 141.702L130.875 132.116C126.689 130.417 114.89 127.066 113.291 122.511C110.272 113.916 120.276 111.753 126.132 109.399L236.644 64.0391C242.834 61.541 249.125 58.4253 255.498 56.5275C259.845 56.3656 273.666 63.2089 278.317 65.1507L364.846 100.847C371.017 103.347 377.249 105.753 383.47 108.126C389.049 110.253 403.354 113.758 398.785 122.574C397.485 125.084 395.281 126.028 392.741 126.818L392.741 189.144C407.281 194.087 411.426 214.298 407.381 226.994C404.884 234.83 390.743 232.381 384.266 232.37C378.334 232.359 364.756 234.563 362.223 227.463C361.182 224.545 361.616 210.532 362.181 207.177C363.58 198.876 368.871 191.957 376.959 189.144L376.959 134.986C366.553 137.662 351.813 144.545 341.318 148.422L341.323 207.845C341.336 247.518 342.302 272.382 306.759 300.427L350.416 317.866C363.856 323.209 377.798 327.319 388.702 337.3C413.317 359.831 408.7 387.384 408.739 417.102L408.783 430.37C408.86 449.21 400.81 445.112 384.968 445.045L145.351 445.05C138.922 445.05 111.672 446.444 106.911 443.632C102.348 440.936 103.359 434.371 103.398 429.956L103.429 393.694C103.393 367.444 107.233 346.137 132.084 330.661C137.282 327.424 143.154 325.39 148.809 323.102L192.98 305.588C197.08 303.951 201.149 302.067 205.507 301.25C202.396 297.785 198.611 294.961 195.315 291.665C175.056 271.409 170.983 250.122 170.974 223.232L170.979 148.422ZM255.498 73.7544C244.561 77.4125 232.126 83.3521 221.217 87.7634L143.679 119.513L238.669 158.097C244.318 160.453 249.97 162.646 255.498 165.293L316.066 140.996C327.186 136.562 338.33 132.251 349.398 127.689L266.744 127.697C262.051 127.704 253.541 128.902 249.923 125.123C247.008 122.079 247.102 116.253 250.406 113.505C254.11 110.423 261.48 111.594 265.929 111.609L349.398 111.637C343.699 109.144 337.842 106.976 332.063 104.672L271.961 80.124C268.872 78.8584 258.393 73.311 255.498 73.7544ZM186.773 154.69L186.773 190.911C225.519 210.192 277.237 211.656 316.757 194.362C319.678 193.084 322.329 191.599 325.474 190.911L325.474 178.875L325.474 154.69C318.728 157.028 312.237 159.842 305.627 162.519L268.306 177.642C250.323 184.751 254.633 182.589 235.328 174.268C222.91 168.915 210.248 163.987 197.748 158.811C194.124 157.311 190.63 155.51 186.773 154.69ZM384.968 203.326C377.586 204.34 377.76 210.239 377.797 216.391C380.187 216.396 382.579 216.423 384.968 216.391L391.549 216.391C391.672 211.316 391.995 203.476 384.968 203.326ZM325.253 208.785L324.768 208.912C321.036 209.915 317.453 211.495 313.82 212.808C279.205 225.317 240.483 225.502 205.251 215.385C198.904 213.562 193.014 210.808 186.773 208.785C186.748 234.443 184.786 251.579 200.949 273.813C223.946 303.891 267.308 310.714 297.637 287.386C311.345 276.843 322.355 259.53 324.545 242.214C325.943 231.158 324.333 219.942 325.596 209.077L325.375 208.795L325.253 208.785ZM223.2 311.053C219.695 312.294 216.254 313.702 212.757 314.961C226.964 328.66 242.665 343.938 256.019 358.382L275.57 338.641C283.288 330.762 290.821 322.59 298.781 314.961C295.467 313.528 292.082 312.024 288.6 311.053C262.095 319.767 250.96 319.76 223.2 311.053ZM196.123 321.742L164.721 334.098C128.136 348.539 119.222 353.825 119.224 397.607L119.235 429.152L159.854 429.152L159.839 400.665C159.825 393.716 157.219 380.159 168.085 380.555C178.802 380.946 176.021 393.591 176.02 400.955L176.009 429.152L335.523 429.152L335.523 391.323C335.331 371.857 350.122 376.611 351.587 384.487C353.502 394.789 351.504 417.43 351.915 429.152L392.243 429.152L392.243 396.226C392.242 378.424 393.368 364.847 379.461 351.043C368.886 340.546 354.428 336.92 340.928 331.669C332.379 328.345 323.793 324.219 314.963 321.742C311.837 324.018 309.253 326.924 306.574 329.694L272.546 364.363C259.589 377.724 258.719 383.984 243.353 368.525C228.578 353.661 213.515 339.042 199.078 323.852C198.286 323.019 197.39 321.448 196.123 321.742Z"/>
+            </svg>
+          </span>
+          <span class="stat-text">
+            <span class="stat-num"><span data-count="1000">1000</span><span class="plus">+</span></span>
+            <span class="stat-label">Alumni</span>
+          </span>
+        </li>
+        <li class="stat" data-reveal style="--delay: 0.16s">
+          <span class="stat-icon">
+            <img src="ikon-pendidik.png" width="31" height="30" alt="">
+          </span>
+          <span class="stat-text">
+            <span class="stat-num"><span data-count="55">55</span></span>
+            <span class="stat-label">Tenga Pendidik</span>
+          </span>
+        </li>
+        <li class="stat" data-reveal style="--delay: 0.24s">
+          <span class="stat-icon">
+            <svg viewBox="0 -0.1 61.6 56.4" width="33" height="30" aria-hidden="true">
+              <path d="M60.176,28.962q-6.8-2.527-13.729-4.707c-1.934-.612-2.817,2.128-1.2,2.974L45.2,56.38H59.159V32.024c.042.017.092.033.133.049a1.7,1.7,0,0,0,2.051-1.128A1.645,1.645,0,0,0,60.176,28.962Zm-4.593,24.13a.963.963,0,0,1-.983.942H49.757a.963.963,0,0,1-.984-.942v-2.7a.97.97,0,0,1,.984-.951H54.6a.969.969,0,0,1,.983.951Zm0-7.383a.969.969,0,0,1-.983.951H49.757a.97.97,0,0,1-.984-.951v-2.7a.963.963,0,0,1,.984-.943H54.6a.963.963,0,0,1,.983.943Zm0-7.382a.964.964,0,0,1-.983.951H49.757a.964.964,0,0,1-.984-.951V35.635a.97.97,0,0,1,.984-.951H54.6a.969.969,0,0,1,.983.951ZM15.772,24.255Q8.467,26.432,1.293,28.962A1.648,1.648,0,0,0,.062,30.944a1.805,1.805,0,0,0,2.163,1.129c.088-.033.176-.065.263-.089v24.4H17.214q-.04-14.6-.07-29.216A1.617,1.617,0,0,0,15.772,24.255Zm-2.33,28.837a.992.992,0,0,1-1.037.942H7.289a.984.984,0,0,1-1.029-.942v-2.7a.991.991,0,0,1,1.029-.951h5.116a1,1,0,0,1,1.037.951Zm0-7.383a1,1,0,0,1-1.037.951H7.289a.991.991,0,0,1-1.029-.951v-2.7a.984.984,0,0,1,1.029-.943h5.116a.992.992,0,0,1,1.037.943Zm0-7.382a.993.993,0,0,1-1.037.951H7.289a.986.986,0,0,1-1.029-.951V35.635a.991.991,0,0,1,1.029-.951h5.116a1,1,0,0,1,1.037.951Zm30.4-28.656q-.027,23.355-.055,46.709H37.416l.141-14.294a6.165,6.165,0,0,0-6.218-6.225l-.126,0A6.165,6.165,0,0,0,25.1,42.1l.171,14.279H18.92q.024-23.367.05-46.734l-.036.018A2.048,2.048,0,0,1,16.2,8.946a2.014,2.014,0,0,1,.718-2.736c.676-.345,1.371-.653,2.06-.974V5.173L29.347.284A3.4,3.4,0,0,1,31.112.019a3.547,3.547,0,0,1,1.739.265l6.5,3.062A67.012,67.012,0,0,1,45.84,6.21a2,2,0,0,1-2,3.461Z"/>
+            </svg>
+          </span>
+          <span class="stat-text">
+            <span class="stat-num"><span data-count="20">20</span><span class="plus">+</span></span>
+            <span class="stat-label">Fasilitas Santri</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="history" aria-labelledby="sejarah-title">
+      <div class="history-photos" aria-hidden="true"></div>
+
+      <div class="container history-layout">
+        <article class="history-card" data-reveal>
+          <h2 class="section-title" id="sejarah-title">Sejarah Singkat</h2>
+          <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          <p>Pondok Pesantren Al-Hidayah atau Al-Hidayah Boarding School (HBS) merupakan salah satu unit pendidikan yang ada di Yayasan Al-Hidayah Rawadenok, yayasan yang didirikan oleh ulama kenamaan, Habib Muhammad bin Yahya bin Mufti Betawi, Utsman bin Yahya. Secara pembangunan, Pondok Pesantren mulai dibangun pada awal tahun 90-an yang di prakarsai oleh Alm. KH Abdul Muthaib bin H. Abdurahim dan Alm. KH Samudi bin Cik.</p>
+          <p>Secara kelembagaan, Pondok Pesantren Al-Hidayah baru mulai berjalan pada tahun 1997 M dengan Pengasuh pertama pondok pesantren Al-Hidayah adalah KH. Hilmi Zaini Thohir, MA. Beliau merupakan menantu dari KH Abdul Muthaib. Pada awal berdirinya, Pondok Pesantren Al-Hidayah hanya dikhususkan untuk garama siswa-siswi yang yatim dan dhu'afa yang berada lingkungan kampung Rawadenok dan bersekolah di unit Yayasan Al-Hidayah. Setelah pulang sekolah, mereka mendapat pelajaran agama tambahan di sore hari. Sekitar tahun 2004, Pondok Pesantren Al-Hidayah mulai membuka untuk umum meskipun untuk kegiatan belajar mengajar masih bergabung dengan unit pendidikan Madrasah Tsanawiyah dan Madrasah Aliyah Yayasan Al-Hidayah.</p>
+          <p>Pada tahun 2008 Pondok Pesantren Al-Hidayah mulai menerapkan kegiatan mengajar secara mandiri dengan mengadopsi kurikulum Mu'alliminul Muta'allimin Islamiyah dipadukan dengan kitab kuning. Pada tahun yang sama pula, ditunjuk Direktur Pertama Pondok Pesantren, Dr. Amsori Jayadi, M.Ag yang bertugas membantu kegiatan harian pondok pesantren. Pada tahun 2013, Pengasuh Pondok Pesantren Al-Hidayah, KH Hilmi Zaini Thohir wafat yang kemudian estafet kepemimpinan dilanjutkan oleh KH Arif Rahman Hakim, anak dari Alm. KH Abdul Muthaib. Dan pada tahun 2019, suksesi kepengurusan Pondok Pesantren Al-Hidayah berganti dari Ustadz Dr. Amsori Jayadi, M.Ag kepada Ustadz, M. Fahmi Hilmi, Lc., MA. dan pondok pesantren berada dinaungan Yayasan Al Hidayah.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="yayasan">
+      <div class="container">
+        <div class="yayasan-card" data-reveal>
+          <h2 class="yayasan-title">WEBSITE RESMI <span class="text-gold">YAYASAN <span class="nowrap">AL HIDAYAH</span></span></h2>
+          <a class="btn btn--gold" href="https://drive.google.com/file/d/19S0Q_6PV0T43Meriu-VaNHG0IDFJvlEB/view?usp=drive_link" target="_blank" rel="noopener">KLIK DISINI!</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="vm">
+      <div class="container vm-grid">
+        <article class="visi-card" data-reveal>
+          <svg class="visi-mark" viewBox="0 0 64 48" aria-hidden="true"><use href="#quote"/></svg>
+          <h2 class="vm-title">Visi</h2>
+          <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          <p class="visi-text">“Menjadi lembaga pendidikan yang berkonsentrasi dalam menguatkan akhlakul karimah, mengembangkan dan memadukan ilmu keislaman dan ilmu pengetahuan dan memberikan kontribusi positif untuk masyarakat”</p>
+        </article>
+
+        <div>
+          <div data-reveal>
+            <h2 class="vm-title">Misi</h2>
+            <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          </div>
+          <ol class="misi-list" role="list">
+            <li data-reveal>Mendidik akhlak secara teori maupun terapan sesuai Syariat Islam.</li>
+            <li data-reveal style="--delay: 0.08s">Menguatkan kemampuan tahsin dan tahfidz serta dakwah Islam.</li>
+            <li data-reveal>Mendalami ilmu keislaman dalam bentuk kitab turats dan ilmu pengetahuan sains dan sosial secara komprehensif.</li>
+            <li data-reveal style="--delay: 0.08s">Mengembangkan kemampuan berbahasa asing.</li>
+            <li data-reveal>Mengembangkan life skill untuk menghadapi kehidupan di masyarakat.</li>
+            <li data-reveal style="--delay: 0.08s">Terlibat aktif dalam kegiatan masyarakat.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="news" aria-labelledby="berita-title">
+      <div class="container">
+        <h2 class="ornate-title" id="berita-title" data-reveal>
+          <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          <span>Berita Terkini</span>
+          <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+        </h2>
+
+        <div class="news-grid">
+          <article class="news-card" data-reveal>
+            <div class="news-media">
+              <img src="berita-olimpiade.jpg.jpeg" width="640" height="800" loading="lazy" alt="Poster Sarulita Nindya Loka, peserta Olimpiade Bahasa Arab tingkat provinsi">
+            </div>
+            <p>Santri Al Hidayah Boarding School atas Nama Sarulita Nindya Loka Mengikuti Perlombaan Olimpiade Bahasa Arab Tingkat Provinsi yang dilaksanakan di Kota Tasikmalaya</p>
+          </article>
+          <article class="news-card" data-reveal style="--delay: 0.1s">
+            <div class="news-media news-media--focus">
+              <img src="berita-pramuka.jpg.jpeg" width="799" height="452" loading="lazy" alt="Penyerahan piala lomba pramuka Cakrawala kepada santri">
+            </div>
+            <p>Lomba pramuka yang diselenggarakan oleh Alumni Pondok pesantren Al Hidayah dan Red Cordinator sebagai sponsor utama pada acara tersebut</p>
+          </article>
+        </div>
+
+        <div class="news-more" data-reveal>
+          <a class="btn btn--emerald" href="berita.html">
+            Berita Lainnya!
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="kontak" aria-labelledby="kunjungi-title">
+      <div class="container">
+        <h2 class="ornate-title ornate-title--light" id="kunjungi-title" data-reveal>
+          <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          <span>Kunjungi Kami</span>
+          <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+        </h2>
+
+        <div class="map-card" data-reveal>
+          <iframe
+            class="map"
+            title="Peta lokasi Pondok Pesantren Al-Hidayah Depok"
+            src="https://www.google.com/maps?q=Pondok+Pesantren+Al-Hidayah+Depok%2C+Jl.+Raya+Keadilan+No.10%2C+Rangkapan+Jaya+Baru%2C+Kec.+Pancoran+Mas%2C+Kota+Depok%2C+Jawa+Barat+16434&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+
+        <div class="visit-actions" data-reveal>
+          <a class="btn btn--gold" href="https://maps.app.goo.gl/bwp6UbH9kJWaVAZY9" target="_blank" rel="noopener">Buka Peta</a>
+          <ul class="social">
+            <li>
+              <a href="https://www.instagram.com/alhidayahboardingschool?utm_source=ig_web_button_share_sheet&amp;igsi=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram">
+                <img src="instagram.png" width="96" height="96" alt="">
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@hbs_alhidayah?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener" aria-label="TikTok">
+                <img src="tiktok.png" width="85" height="96" alt="">
+              </a>
+            </li>
+            <li>
+              <a href="https://youtube.com/@hbstv6915?si=bQjuc-aavNmLAYuX" target="_blank" rel="noopener" aria-label="YouTube">
+                <img src="youtube.png" width="136" height="96" alt="">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="logo.png" width="240" height="228" alt="Logo Pondok Pesantren Al-Hidayah" loading="lazy">
+      <img class="footer-arabic" src="kaligrafi.png" width="798" height="266" alt="معهد الهداية التربوي الإسلامي" lang="ar" loading="lazy">
+      <span class="footer-name">AL HIDAYAH BOARDING SCHOOL</span>
+    </div>
+  </footer>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canObserve = "IntersectionObserver" in window;
+
+    // Animasi muncul dipasang paling awal: jika ada skrip lain yang gagal, konten tetap tampil
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    if (reduceMotion || !canObserve) {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      revealItems.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Angka statistik menghitung naik; teks akhirnya sama persis dengan aslinya
+    if (!reduceMotion && canObserve) {
+      const countUp = (el) => {
+        const target = Number(el.dataset.count);
+        const start = performance.now();
+        const tick = (now) => {
+          const progress = Math.min((now - start) / 1600, 1);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          countUp(entry.target);
+          countObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll("[data-count]").forEach((el) => {
+        el.textContent = "0";
+        countObserver.observe(el);
+      });
+    }
+
+    // Navbar: transparan di atas video, padat setelah digulir; menu lipat di HP
+    const nav = document.getElementById("nav");
+    const menu = document.getElementById("menu");
+    const menuToggle = document.getElementById("menu-toggle");
+    const setMenu = (open) => {
+      nav.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    };
+    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
+    });
+
+    // Video diputar lewat skrip, bukan atribut autoplay, agar diam untuk "kurangi animasi" dan mode hemat data
+    const video = document.getElementById("hero-video");
+    const soundButton = document.getElementById("hero-sound");
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (!reduceMotion && !saveData) {
+      video.play().catch(() => {
+        // Diblokir browser (mis. mode daya rendah): poster tetap tampil
+      });
+    }
+    soundButton.addEventListener("click", () => {
+      video.muted = !video.muted;
+      if (!video.muted) video.play().catch(() => {});
+      soundButton.setAttribute("aria-pressed", String(!video.muted));
+    });
+  </script>
+</body>
+</html>

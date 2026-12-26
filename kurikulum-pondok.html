@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KURIKULUM PONDOK | AL HIDAYAH BOARDING SCHOOL</title>
+  <meta name="description" content="Kurikulum Pondok Pesantren Al Hidayah: Reguler (MTs dan MA), Diniyyah berjenjang beserta kitabnya, Tahsin Al-Qur'an, Takhosus Tahfidz, dan jadwal ekstrakurikuler santri.">
+  <meta name="theme-color" content="#062419">
+  <meta property="og:title" content="KURIKULUM PONDOK | AL HIDAYAH BOARDING SCHOOL">
+  <meta property="og:description" content="Empat kurikulum pendidikan Pondok Pesantren Al Hidayah: Reguler, Diniyyah, Tahsin, dan Tahfidz.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="logo.png">
+
+  <!-- Penanda JS dipasang sedini mungkin: animasi muncul hanya aktif bila JS berjalan -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Gaya mengikuti tentang-pondok.html dan halaman lain: folder aset/ harus ikut diunggah bersama file ini */
+    :root {
+      --ornament: url("ornamen.png");
+      --pattern: url("pola.png");
+      --pattern-gold: url("pola-emas.png");
+
+      --emerald-950: #031a13;
+      --emerald-900: #062419;
+      --emerald-850: #082d20;
+      --emerald-800: #0b3a2a;
+      --emerald-700: #0f4a36;
+      --emerald-600: #156044;
+      --emerald-100: #e3efe8;
+      --gold-300: #f2d488;
+      --gold-400: #e8c15f;
+      --gold-500: #d4a43c;
+      --gold-700: #8a6417;
+      --ivory: #fbf8f1;
+      --cream: #fbf1d8;
+      --ink: #0f2019;
+      --ink-soft: #52625a;
+      --line: #ebe3cf;
+
+      --gold-gradient: linear-gradient(135deg, #f8e7b0 0%, #e8c15f 40%, #c9952f 75%, #f2d488 100%);
+      --btn-gold: linear-gradient(135deg, #f7dc8c 0%, #e6ba57 50%, #cf9a36 100%);
+      --emerald-radial: radial-gradient(120% 140% at 0% 0%, var(--emerald-600) 0%, var(--emerald-800) 45%, var(--emerald-950) 100%);
+      --ease-out: cubic-bezier(0.2, 0.65, 0.2, 1);
+
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+
+      --radius: 20px;
+      --radius-lg: 28px;
+      --shadow-lg: 0 30px 60px -24px rgba(3, 26, 19, 0.45);
+      --shadow-card: 0 26px 50px -30px rgba(91, 64, 8, 0.5), 0 0 0 1px rgba(212, 164, 60, 0.18);
+      --nav-h: 72px;
+      --gutter: clamp(20px, 5vw, 40px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      /* Navbar dan navigasi bagian menempel di atas: anchor (#tahsin, dst.) tidak boleh tertutup */
+      scroll-padding-top: calc(var(--nav-h) + 72px);
+    }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    h1, h2, h3, h4, p, figure { margin: 0; }
+
+    /* Atribut hidden harus menang atas display milik kelas */
+    [hidden] { display: none !important; }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2 * var(--gutter), 1180px);
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .text-gold {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Emas yang lebih pekat untuk latar terang, agar kontras teks tetap terbaca */
+    .text-gold-deep {
+      background: linear-gradient(135deg, #c18d2c 0%, #8a6417 55%, #b07f22 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nowrap { white-space: nowrap; }
+
+    /* Garis hias emas dari versi Canva (viewBox berasio 6847 : 330) */
+    .divider {
+      --w: 150px;
+      display: block;
+      flex: none;
+      width: var(--w);
+      height: calc(var(--w) / 20.74);
+      fill: currentColor;
+    }
+
+    /* Ikon garis bergaya Lucide dari sprite di awal <body> */
+    .icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Ubin ikon hijau-emas, seperti ikon statistik di Beranda */
+    .tile {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--emerald-600), var(--emerald-900));
+      box-shadow: 0 12px 24px -12px rgba(3, 26, 19, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: var(--gold-400);
+    }
+
+    .tile .icon { width: 24px; height: 24px; stroke-width: 1.8; }
+
+    .tile--gold {
+      background: var(--btn-gold);
+      box-shadow: 0 12px 24px -12px rgba(207, 154, 54, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      color: #1d1503;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 30px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 999px;
+      font: 700 15px/1.2 var(--font-sans);
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn--gold {
+      background: var(--btn-gold);
+      color: #1d1503;
+      box-shadow: 0 14px 30px -12px rgba(207, 154, 54, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn--gold:hover { box-shadow: 0 20px 36px -12px rgba(207, 154, 54, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+
+    /* Kilau yang menyapu tombol saat disorot */
+    .btn--gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.7s ease;
+    }
+
+    .btn--gold:hover::after { transform: translateX(120%); }
+
+    /* Tombol sekunder di atas latar hijau */
+    .btn--ghost {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--gold-400);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn .icon { stroke-width: 2.2; }
+
+    /* ---------- Navbar ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: var(--nav-h);
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(3, 26, 19, 0.6), rgba(3, 26, 19, 0));
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .nav.is-scrolled,
+    .nav.is-open {
+      background: rgba(6, 36, 25, 0.86);
+      box-shadow: 0 1px 0 rgba(232, 193, 95, 0.18), 0 14px 30px -18px rgba(0, 0, 0, 0.6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      backdrop-filter: blur(14px) saturate(1.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-name {
+      max-width: 13em;
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.14em;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .menu a,
+    .menu span {
+      position: relative;
+      padding: 10px 14px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* FAQ memang bukan tautan di versi Canva */
+    .menu span { color: rgba(255, 255, 255, 0.5); cursor: default; }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold-400);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .menu a:hover { color: #ffffff; }
+    .menu a[aria-current="page"] { color: var(--gold-300); }
+    .menu a:hover::after,
+    .menu a[aria-current="page"]::after { transform: scaleX(1); }
+
+    .menu-toggle {
+      display: none;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .bars,
+    .bars::before,
+    .bars::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .bars { position: relative; }
+
+    .bars::before,
+    .bars::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .bars::before { top: -6px; }
+    .bars::after { top: 6px; }
+    .nav.is-open .bars { background-color: transparent; }
+    .nav.is-open .bars::before { transform: translateY(6px) rotate(45deg); }
+    .nav.is-open .bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+    @media (max-width: 979px) {
+      .menu-toggle { display: grid; }
+
+      .menu {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px var(--gutter) 22px;
+        border-bottom: 1px solid rgba(232, 193, 95, 0.2);
+        background: rgba(6, 36, 25, 0.97);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      }
+
+      .nav.is-open .menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .menu a,
+      .menu span {
+        padding: 15px 2px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 17px;
+      }
+
+      .menu a::after { display: none; }
+    }
+
+    /* ---------- Judul halaman ---------- */
+    .page-hero {
+      position: relative;
+      isolation: isolate;
+      padding: calc(var(--nav-h) + clamp(36px, 6vw, 64px)) 0 clamp(128px, 13vw, 160px);
+      overflow: hidden;
+      background:
+        radial-gradient(50% 60% at 50% 0%, rgba(232, 193, 95, 0.16) 0%, rgba(232, 193, 95, 0) 100%),
+        radial-gradient(120% 100% at 50% 0%, var(--emerald-600) 0%, var(--emerald-800) 50%, var(--emerald-950) 100%);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center top / 900px auto repeat;
+      opacity: 0.05;
+    }
+
+    .page-hero-content {
+      display: grid;
+      justify-items: center;
+    }
+
+    .eyebrow {
+      /* padding-left mengimbangi letter-spacing di huruf terakhir agar tetap di tengah */
+      padding-left: 0.4em;
+      color: var(--gold-300);
+      font-size: clamp(12px, 1.4vw, 14px);
+      font-weight: 800;
+      letter-spacing: 0.4em;
+    }
+
+    .page-title {
+      margin-top: 14px;
+      font-size: clamp(36px, 7vw, 76px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      word-spacing: 0.1em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.45));
+    }
+
+    .page-hero .divider {
+      --w: clamp(120px, 20vw, 200px);
+      margin: 22px 0 18px;
+      color: var(--gold-400);
+    }
+
+    .page-lead {
+      max-width: 40ch;
+      color: rgba(255, 255, 255, 0.9);
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 2vw, 21px);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .breadcrumb { margin-top: 26px; }
+
+    .breadcrumb ol {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin: 0;
+      padding: 5px;
+      border: 1px solid rgba(232, 193, 95, 0.35);
+      border-radius: 999px;
+      background: rgba(3, 26, 19, 0.35);
+      list-style: none;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .breadcrumb li {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .breadcrumb a,
+    .breadcrumb [aria-current] {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a {
+      color: rgba(255, 255, 255, 0.85);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .breadcrumb a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .breadcrumb [aria-current] {
+      background: rgba(232, 193, 95, 0.16);
+      color: var(--gold-300);
+    }
+
+    .breadcrumb .icon { width: 16px; height: 16px; }
+    .breadcrumb .crumb-sep { color: rgba(232, 193, 95, 0.7); }
+
+    @media (min-width: 768px) {
+      /* Strip ornamen emas di tepi layar, seperti bingkai di halaman Tentang Pondok */
+      .page-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          var(--ornament) left top / 56px auto repeat-y,
+          var(--ornament) right top / 56px auto repeat-y;
+        opacity: 0.35;
+      }
+    }
+
+    /* ---------- Ringkasan 4 kurikulum (kartu menumpang di bawah judul) ---------- */
+    .overview {
+      position: relative;
+      z-index: 2;
+      margin-top: -92px;
+    }
+
+    .curricula {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .curriculum {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 26px 24px 20px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(232, 193, 95, 0.28);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Nomor 01–04 seperti penomoran di versi Canva */
+    .curriculum-num {
+      position: absolute;
+      top: 16px;
+      right: 22px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: lining-nums;
+    }
+
+    .curriculum-title {
+      margin-top: 4px;
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .curriculum p {
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .curriculum-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--gold-700);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.06em;
+    }
+
+    .curriculum-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      color: var(--emerald-700);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .curriculum-link .icon { transition: transform 0.25s ease; }
+
+    /* Seluruh kartu dapat diklik lewat satu tautan: satu tab stop per kartu */
+    .curriculum-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+    }
+
+    .curriculum-link:focus-visible { outline: none; }
+
+    .curriculum-link:focus-visible::after {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .curricula { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1100px) {
+      .curricula { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    /* ---------- Navigasi bagian (menempel di bawah navbar) ---------- */
+    .subnav {
+      position: sticky;
+      top: calc(var(--nav-h) + 10px);
+      z-index: 40;
+      margin-top: clamp(40px, 6vw, 64px);
+      padding-inline: var(--gutter);
+      pointer-events: none;
+    }
+
+    .subnav-inner {
+      width: max-content;
+      max-width: 100%;
+      margin-inline: auto;
+      padding: 5px;
+      border: 1px solid rgba(212, 164, 60, 0.32);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 18px 40px -22px rgba(3, 26, 19, 0.6);
+      pointer-events: auto;
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      backdrop-filter: blur(12px) saturate(1.2);
+    }
+
+    .subnav ol {
+      position: relative;
+      display: flex;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      border-radius: 999px;
+      list-style: none;
+      scrollbar-width: none;
+    }
+
+    .subnav ol::-webkit-scrollbar { display: none; }
+
+    .subnav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: var(--emerald-800);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .subnav-letter {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--gold-700);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .subnav a:focus-visible { outline-offset: -3px; }
+
+    .subnav a[aria-current="true"] {
+      background: var(--emerald-800);
+      color: var(--gold-300);
+    }
+
+    .subnav a[aria-current="true"] .subnav-letter {
+      background: var(--gold-400);
+      color: #1d1503;
+    }
+
+    /* ---------- Kerangka bagian ---------- */
+    .section {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(72px, 9vw, 120px) 0;
+    }
+
+    /* Bagian pertama berbagi ruang dengan navigasi bagian yang menempel */
+    .section--first { padding-top: clamp(48px, 6vw, 72px); }
+
+    .section--cream { background: linear-gradient(180deg, var(--cream) 0%, #f6e5ba 100%); }
+
+    .section--cream::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern-gold) center / 900px auto repeat;
+      opacity: 0.11;
+    }
+
+    .section--emerald {
+      background: radial-gradient(90% 70% at 50% 30%, var(--emerald-700) 0%, var(--emerald-850) 55%, var(--emerald-950) 100%);
+      color: #ffffff;
+    }
+
+    .section--emerald::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 900px auto repeat;
+      opacity: 0.05;
+    }
+
+    @media (min-width: 768px) {
+      /* Strip ornamen emas di tepi layar, seperti bagian "Kunjungi Kami" di Beranda */
+      .section--framed::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          var(--ornament) left top / 56px auto repeat-y,
+          var(--ornament) right top / 56px auto repeat-y;
+        opacity: 0.3;
+      }
+    }
+
+    .section-head {
+      display: grid;
+      justify-items: center;
+      margin-bottom: clamp(32px, 4.5vw, 48px);
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      padding-left: 0.3em;
+      color: var(--gold-700);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+    }
+
+    .section--emerald .section-eyebrow { color: var(--gold-300); }
+
+    /* Judul dengan garis hias kiri-kanan, seperti di Beranda */
+    .ornate-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2vw, 24px);
+      margin-top: 10px;
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .ornate-title .divider {
+      --w: clamp(34px, 11vw, 180px);
+      color: var(--gold-500);
+    }
+
+    .section--emerald .ornate-title { color: #ffffff; }
+    .section--emerald .ornate-title .divider { color: var(--gold-400); }
+
+    .section-lead {
+      max-width: 64ch;
+      margin-top: 16px;
+      color: var(--ink-soft);
+      font-size: clamp(15.5px, 1.4vw, 17px);
+    }
+
+    .section--emerald .section-lead { color: rgba(255, 255, 255, 0.82); }
+
+    /* Ringkasan fakta berbentuk pil di bawah judul bagian */
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .facts li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 10px 22px -18px rgba(3, 26, 19, 0.6);
+      color: var(--emerald-800);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .facts .icon { width: 17px; height: 17px; color: var(--gold-500); }
+
+    .section--emerald .facts li {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: none;
+      color: #ffffff;
+    }
+
+    .section--emerald .facts .icon { color: var(--gold-400); }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.2vw, 26px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* ---------- A. Diniyyah: penjelajah jenjang ---------- */
+    .levels {
+      display: grid;
+      gap: 18px;
+    }
+
+    .level-hint {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .level-nav {
+      display: grid;
+      gap: 10px;
+    }
+
+    .level-group {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .level-group-name {
+      padding-left: 10px;
+      color: var(--gold-700);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .level-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--ivory);
+      color: var(--emerald-800);
+      font: 700 14.5px/1.2 var(--font-sans);
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .level-tab-num {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--gold-700);
+      font-size: 12px;
+      font-weight: 800;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .level-tab[aria-selected="true"] {
+      border-color: var(--emerald-800);
+      background: var(--emerald-800);
+      box-shadow: 0 14px 26px -16px rgba(3, 26, 19, 0.8);
+      color: #ffffff;
+    }
+
+    .level-tab[aria-selected="true"] .level-tab-num {
+      background: var(--gold-400);
+      color: #1d1503;
+    }
+
+    .level-tab:focus-visible { outline-offset: 2px; }
+
+    @media (min-width: 900px) {
+      .level-nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .level-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 10px;
+      }
+
+      .level-group-name {
+        grid-column: 1 / -1;
+        padding: 2px 0 0;
+        text-align: center;
+      }
+    }
+
+    .level-panel { padding: clamp(20px, 3vw, 34px); }
+
+    .level-panel:focus-visible { outline-offset: 4px; }
+
+    /* Tanpa JS seluruh tingkat tampil berurutan */
+    .level-panel + .level-panel { margin-top: 18px; }
+    .levels.is-enhanced .level-panel + .level-panel { margin-top: 0; }
+
+    .level-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px 24px;
+      margin-bottom: 22px;
+    }
+
+    .level-kicker {
+      color: var(--gold-700);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .level-title {
+      margin-top: 4px;
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: clamp(27px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.12;
+    }
+
+    /* Bilah kemajuan 6 tingkat */
+    .level-progress {
+      display: flex;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .level-progress li {
+      width: 30px;
+      height: 6px;
+      border-radius: 6px;
+      background: var(--line);
+    }
+
+    .level-progress .is-done { background: var(--gold-gradient); }
+
+    .semesters {
+      display: grid;
+      gap: 16px;
+    }
+
+    .semester {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+    }
+
+    .kitab-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .kitab-table caption {
+      padding: 13px 16px;
+      background: var(--emerald-800);
+      color: var(--gold-300);
+      text-align: left;
+    }
+
+    .caption-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .caption-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .caption-count {
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .kitab-table th,
+    .kitab-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      line-height: 1.45;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .kitab-table thead th {
+      padding-block: 9px;
+      background: #fdfaf2;
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .kitab-table tbody th {
+      width: 40%;
+      color: var(--emerald-800);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .kitab-table td { font-size: 15px; }
+
+    .kitab-table tbody tr:last-child > * { border-bottom: 0; }
+
+    .level-pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .pager-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--emerald-800);
+      font: 700 14px/1.2 var(--font-sans);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pager-btn:disabled { visibility: hidden; }
+    .pager-btn small { display: block; color: var(--ink-soft); font-size: 11.5px; font-weight: 600; }
+    .pager-btn--next { margin-left: auto; text-align: right; }
+
+    @media (min-width: 760px) {
+      .semesters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ---------- B. Tahsin ---------- */
+    .schedule-cards {
+      display: grid;
+      gap: 16px;
+      margin-bottom: clamp(28px, 4vw, 40px);
+    }
+
+    .schedule-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+    }
+
+    .schedule-text {
+      display: grid;
+      gap: 2px;
+    }
+
+    .schedule-text strong {
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.35;
+    }
+
+    .schedule-note {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .schedule-time {
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    @media (min-width: 900px) {
+      .schedule-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .table-switch {
+      display: flex;
+      gap: 4px;
+      width: max-content;
+      margin: 0 auto 16px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 10px 22px -18px rgba(3, 26, 19, 0.6);
+    }
+
+    .table-switch button {
+      min-width: 108px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--emerald-800);
+      font: 700 14.5px/1.2 var(--font-sans);
+      cursor: pointer;
+    }
+
+    .table-switch button[aria-pressed="true"] {
+      background: var(--emerald-800);
+      color: var(--gold-300);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+
+    .maqro-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .maqro-table th,
+    .maqro-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      line-height: 1.45;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .maqro-table thead th {
+      background: var(--emerald-800);
+      color: var(--gold-300);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom-color: rgba(232, 193, 95, 0.2);
+    }
+
+    .maqro-table thead tr:first-child th[colspan] {
+      color: #ffffff;
+      font-size: 13.5px;
+      letter-spacing: 0.14em;
+    }
+
+    /* Garis pemisah antara kelompok Hafalan dan Bacaan */
+    .maqro-table .grp-start { border-left: 1px solid var(--line); }
+    .maqro-table thead .grp-start { border-left-color: rgba(232, 193, 95, 0.25); }
+
+    .maqro-table tbody th {
+      color: var(--emerald-800);
+      font-size: 15.5px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .maqro-table tbody th small {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .maqro-table td {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .maqro-table .col-no {
+      width: 56px;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .maqro-table thead .col-no { color: var(--gold-300); }
+    .maqro-table .col-level { width: 150px; text-align: left; }
+    .maqro-table tbody tr:nth-child(even) { background: #fdfaf2; }
+    .maqro-table tbody tr:last-child > * { border-bottom: 0; }
+
+    .maqro-table .is-idad {
+      color: var(--gold-700);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .table-note {
+      margin: 16px 4px 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* HP: tabel menampilkan satu kelompok (Hafalan atau Bacaan) yang dipilih lewat tombol */
+    @media (max-width: 759px) {
+      .maqro.is-enhanced .maqro-table { min-width: 0; }
+
+      .maqro.is-enhanced .maqro-table[data-group="hafalan"] .grp-bacaan,
+      .maqro.is-enhanced .maqro-table[data-group="bacaan"] .grp-hafalan,
+      .maqro.is-enhanced .maqro-table .col-no { display: none; }
+
+      .maqro.is-enhanced .maqro-table .grp-start { border-left: 0; }
+
+      .maqro-table th,
+      .maqro-table td {
+        padding: 12px 10px;
+        font-size: 14.5px;
+      }
+
+      .maqro-table .col-level { width: 34%; }
+    }
+
+    @media (min-width: 760px) {
+      .table-switch { display: none; }
+    }
+
+    /* ---------- C. Tahfidz ---------- */
+    .split {
+      display: grid;
+      gap: clamp(32px, 5vw, 56px);
+      align-items: start;
+    }
+
+    .split-copy {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .split-title {
+      margin-top: 10px;
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.2vw, 50px);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .split-copy .divider {
+      margin: 18px 0 20px;
+      color: var(--gold-500);
+    }
+
+    .split-text {
+      max-width: 52ch;
+      color: var(--ink-soft);
+      font-size: clamp(15.5px, 1.4vw, 17px);
+      line-height: 1.75;
+    }
+
+    .split-copy .facts { justify-content: center; }
+
+    .tahfidz-cards {
+      display: grid;
+      gap: 16px;
+    }
+
+    .setoran {
+      position: relative;
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      padding: clamp(22px, 3vw, 30px);
+    }
+
+    .setoran-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .setoran-label {
+      color: var(--gold-700);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .setoran p {
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    .target {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      gap: 6px;
+      overflow: hidden;
+      padding: clamp(24px, 3vw, 32px);
+      border: 1px solid rgba(232, 193, 95, 0.32);
+      border-radius: var(--radius-lg);
+      background: var(--emerald-radial);
+      box-shadow: var(--shadow-lg);
+      color: #ffffff;
+    }
+
+    .target::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 600px auto repeat;
+      opacity: 0.07;
+    }
+
+    .target-label {
+      color: var(--gold-300);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .target-value {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .target-value b {
+      font-family: var(--font-serif);
+      font-size: clamp(52px, 6vw, 68px);
+      font-variant-numeric: lining-nums;
+    }
+
+    .target-value span {
+      color: #ffffff;
+      font-size: 18px;
+    }
+
+    .target p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    @media (min-width: 640px) {
+      .tahfidz-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .target { grid-column: 1 / -1; }
+    }
+
+    @media (min-width: 1024px) {
+      .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+
+      .split-copy {
+        position: sticky;
+        top: calc(var(--nav-h) + 96px);
+        justify-items: start;
+        text-align: left;
+      }
+
+      .split-copy .facts { justify-content: flex-start; }
+    }
+
+    /* ---------- D. Ekstrakurikuler ---------- */
+    .week {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .day {
+      container-type: inline-size;
+      position: relative;
+      padding: 20px 16px 12px;
+      border: 1px solid rgba(232, 193, 95, 0.22);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+      box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.8);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin: 0 6px 10px;
+    }
+
+    .day-name {
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .day-time {
+      color: var(--gold-300);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .today-badge {
+      margin-left: auto;
+      align-self: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--btn-gold);
+      color: #1d1503;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .day.is-today {
+      border-color: var(--gold-400);
+      box-shadow: 0 0 0 1px var(--gold-400), 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+    }
+
+    .eskul-list {
+      display: grid;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .eskul {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 6px;
+    }
+
+    .eskul + .eskul { border-top: 1px dashed rgba(255, 255, 255, 0.12); }
+
+    .eskul .tile { width: 42px; height: 42px; border-radius: 13px; }
+    .eskul .tile .icon { width: 21px; height: 21px; stroke-width: 1.9; }
+
+    .eskul-name {
+      display: block;
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .eskul-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      margin-top: 3px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .eskul-meta .icon { width: 14px; height: 14px; color: var(--gold-400); }
+
+    .eskul-place {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .who {
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .who--banin { background: rgba(94, 224, 143, 0.16); color: #9ff0bf; }
+    .who--banat { background: rgba(242, 212, 136, 0.18); color: var(--gold-300); }
+    .who--both { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+
+    .week-foot {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .muhadoroh {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(232, 193, 95, 0.4);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(232, 193, 95, 0.16), rgba(232, 193, 95, 0.04));
+    }
+
+    .muhadoroh strong {
+      display: block;
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .muhadoroh span:not(.tile):not(.today-badge) {
+      display: block;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+    }
+
+    .muhadoroh.is-today { border-color: var(--gold-400); box-shadow: 0 0 0 1px var(--gold-400); }
+    .muhadoroh .today-badge { flex: none; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 18px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13.5px;
+    }
+
+    .legend div {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend dt,
+    .legend dd { margin: 0; }
+
+    @container (min-width: 300px) {
+      .eskul { padding-inline: 8px; }
+    }
+
+    @media (min-width: 640px) {
+      .week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .week { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .week-foot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    }
+
+    /* ---------- Ajakan mendaftar ---------- */
+    .cta-section { padding: clamp(64px, 8vw, 104px) 0; }
+
+    .cta-card {
+      --orn: 26px;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: clamp(40px, 6vw, 64px) calc(var(--orn) + clamp(18px, 5vw, 64px));
+      overflow: hidden;
+      border: 1px solid rgba(232, 193, 95, 0.28);
+      border-radius: var(--radius-lg);
+      background: var(--emerald-radial);
+      box-shadow: var(--shadow-lg);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.07;
+    }
+
+    /* Strip ornamen emas Canva di kedua sisi kartu */
+    .cta-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        var(--ornament) left top / var(--orn) auto repeat-y,
+        var(--ornament) right top / var(--orn) auto repeat-y;
+      opacity: 0.6;
+    }
+
+    .cta-copy {
+      display: grid;
+      justify-items: inherit;
+      gap: 12px;
+    }
+
+    .cta-eyebrow {
+      color: var(--gold-300);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+    }
+
+    .cta-title {
+      font-size: clamp(26px, 3.4vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .cta-lead {
+      max-width: 46ch;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 15.5px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 14px;
+    }
+
+    /* HP: ornamen lebih ramping dan tombol selebar kartu agar label tidak terpotong dua baris */
+    @media (max-width: 479px) {
+      .cta-card { --orn: 18px; }
+
+      .cta-actions {
+        flex-direction: column;
+        align-self: stretch;
+      }
+
+      .cta-actions .btn { padding-inline: 20px; }
+    }
+
+    @media (min-width: 900px) {
+      .cta-card {
+        --orn: 44px;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .cta-actions {
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      position: relative;
+      isolation: isolate;
+      padding: 52px 0 44px;
+      border-top: 1px solid rgba(232, 193, 95, 0.2);
+      background: var(--emerald-950);
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.04;
+    }
+
+    .footer-inner {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .footer-logo { width: 64px; height: auto; }
+    .footer-arabic { width: min(70vw, 260px); height: auto; }
+
+    .footer-name {
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+    }
+
+    /* Efek sorot hanya untuk perangkat ber-mouse agar tidak "menempel" setelah diketuk di HP */
+    @media (hover: hover) {
+      .subnav a:not([aria-current="true"]):hover { background: var(--cream); }
+
+      .curriculum:has(.curriculum-link):hover {
+        box-shadow: 0 36px 64px -26px rgba(3, 26, 19, 0.5), 0 0 0 1px rgba(212, 164, 60, 0.55);
+        transform: translateY(-4px);
+      }
+
+      .curriculum:hover .curriculum-link .icon { transform: translateX(4px); }
+
+      .level-tab:not([aria-selected="true"]):hover {
+        border-color: var(--gold-500);
+        background: var(--cream);
+      }
+
+      .pager-btn:hover,
+      .table-switch button:not([aria-pressed="true"]):hover { background: var(--cream); }
+
+      .pager-btn:hover { border-color: var(--gold-500); }
+    }
+
+    /* ---------- Animasi muncul saat digulir ---------- */
+    /* translate (bukan transform) supaya tidak bentrok dengan efek hover kartu */
+    .js [data-reveal] {
+      opacity: 0;
+      translate: 0 28px;
+      transition:
+        opacity 0.9s var(--ease-out) var(--delay, 0s),
+        translate 0.9s var(--ease-out) var(--delay, 0s),
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .js [data-reveal].is-visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    /* Tingkat Diniyyah yang baru dipilih muncul dengan halus */
+    .levels.is-enhanced .level-panel:not([hidden]) { animation: panel-in 0.45s var(--ease-out); }
+
+    @keyframes panel-in {
+      from { opacity: 0; translate: 0 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .js [data-reveal] {
+        opacity: 1;
+        translate: none;
+        transition: none;
+      }
+
+      .levels.is-enhanced .level-panel:not([hidden]) { animation: none; }
+
+      .btn,
+      .curriculum,
+      .curriculum-link .icon { transition: none; }
+
+      .btn:hover,
+      .curriculum:hover,
+      .curriculum:hover .curriculum-link .icon { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="divider" viewBox="672.4 3931.0 6847.1 330.1">
+      <path fill-rule="evenodd" transform="translate(-863.569 1213.15)" d="M5120,2882.85L4954.95,2717.8L4789.9,2882.85L4954.95,3047.89L5120,2882.85ZM3233.87,2838.29L3211.78,2920.73L4721.1,2949.69L4665.16,2882.85L4721.1,2816L3233.87,2838.29ZM6685.27,2927.4L6707.36,2844.97L5198.03,2816L5253.98,2882.85L5198.03,2949.69L6685.27,2927.4ZM6773.28,2846.23L6831.16,2847.34L6810.21,2925.53L6751.8,2926.41L6773.28,2846.23ZM6897.09,2848.61L6954.96,2849.72L6935.15,2923.66L6876.74,2924.53L6897.09,2848.61ZM7020.89,2850.98L7078.76,2852.09L7060.09,2921.79L7001.68,2922.66L7020.89,2850.98ZM7144.69,2853.36L7202.56,2854.47L7185.03,2919.91L7126.62,2920.79L7144.69,2853.36ZM3145.85,2919.46L3087.98,2918.35L3108.93,2840.16L3167.34,2839.28L3145.85,2919.46ZM7251.56,2918.92L8383.14,2901.96L8383.14,2877.13L7268.49,2855.73L7251.56,2918.92ZM3022.05,2917.09L2964.18,2915.97L2983.99,2842.03L3042.4,2841.16L3022.05,2917.09ZM2898.25,2914.71L2840.38,2913.6L2859.05,2843.91L2917.46,2843.03L2898.25,2914.71ZM2774.45,2912.33L2716.58,2911.22L2734.11,2845.78L2792.52,2844.9L2774.45,2912.33ZM2667.58,2846.78L1536,2863.73L1536,2888.57L2650.65,2909.96L2667.58,2846.78Z"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <path d="M8 2v4M16 2v4"/>
+      <rect width="18" height="18" x="3" y="4" rx="2"/>
+      <path d="M3 10h18"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 6v6l4 2"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+    </symbol>
+    <symbol id="i-school" viewBox="0 0 24 24">
+      <path d="M14 22v-4a2 2 0 1 0-4 0v4"/>
+      <path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10"/>
+      <path d="M18 5v17M6 5v17"/>
+      <path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6"/>
+      <circle cx="12" cy="9" r="2"/>
+    </symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24">
+      <path d="M12 7v14"/>
+      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24">
+      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>
+    </symbol>
+    <symbol id="i-user-check" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="m16 11 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24">
+      <path d="m17 2 4 4-4 4"/>
+      <path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/>
+      <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+    </symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24">
+      <path d="M12 2v8M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+    </symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24">
+      <path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/>
+      <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="12" r="6"/>
+      <circle cx="12" cy="12" r="2"/>
+    </symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="m12 7 4 2.9-1.5 4.7h-5L8 9.9z"/>
+      <path d="M12 7V2.5M16 9.9l4.2-1.4M14.5 14.6l2.6 3.6M9.5 14.6l-2.6 3.6M8 9.9 3.8 8.5"/>
+    </symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24">
+      <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/>
+      <path d="M16 8 2 22M17.5 15H9"/>
+    </symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24">
+      <path d="m2 2 8 8M22 2l-8 8"/>
+      <ellipse cx="12" cy="9" rx="10" ry="5"/>
+      <path d="M7 13.4v7.9M12 14v8M17 13.4v7.9M2 9v8a10 5 0 0 0 20 0V9"/>
+    </symbol>
+    <symbol id="i-tent" viewBox="0 0 24 24">
+      <path d="M3.5 21 14 3M20.5 21 10 3M15.5 21 12 15l-3.5 6M2 21h20"/>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="tentang-pondok.html">
+        <img src="logo.png" width="240" height="228" alt="Logo Pondok Pesantren Al-Hidayah">
+        <span class="brand-name">AL HIDAYAH BOARDING SCHOOL</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Navigasi utama">
+        <a href="tentang-pondok.html">Beranda</a>
+        <a href="kurikulum-pondok.html" aria-current="page">Kurikulum Pondok</a>
+        <a href="spmb.html">SPMB</a>
+        <a href="tentang-pondok.html#kontak">Kontak</a>
+        <span>FAQ</span>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero-content">
+        <p class="eyebrow" data-reveal>PROGRAM PENDIDIKAN</p>
+        <h1 class="page-title" id="page-title" data-reveal><span class="text-gold">Kurikulum Pondok Pesantren</span></h1>
+        <svg class="divider" aria-hidden="true" data-reveal><use href="#divider"/></svg>
+        <p class="page-lead" data-reveal>Ada empat kurikulum pendidikan yang berada di bawah Pondok Pesantren Al-Hidayah.</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-reveal>
+          <ol>
+            <li>
+              <a href="tentang-pondok.html">
+                <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
+                Beranda
+              </a>
+            </li>
+            <li>
+              <svg class="icon crumb-sep" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              <span aria-current="page">Kurikulum Pondok</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== Ringkasan empat kurikulum ===== -->
+    <section class="overview" aria-labelledby="ringkasan-title">
+      <div class="container">
+        <h2 class="sr-only" id="ringkasan-title">Empat kurikulum pendidikan</h2>
+        <ol class="curricula" role="list">
+          <li class="curriculum" data-reveal>
+            <span class="curriculum-num" aria-hidden="true">01</span>
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg></span>
+            <h3 class="curriculum-title">Kurikulum Reguler</h3>
+            <p>Meliputi Madrasah Tsanawiyah dan Madrasah Aliyah di bawah naungan Kementerian Agama. Peminatan tingkat Aliyah adalah Ilmu-Ilmu Sosial (IIS).</p>
+            <div class="curriculum-foot">
+              <span class="pill">MTs</span>
+              <span class="pill">MA</span>
+            </div>
+          </li>
+          <li class="curriculum" data-reveal>
+            <span class="curriculum-num" aria-hidden="true">02</span>
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span>
+            <h3 class="curriculum-title">Kurikulum Diniyyah</h3>
+            <p>Kurikulum lokal pondok pesantren yang memuat fikih, akidah, tafsir, hadis, dan bahasa.</p>
+            <div class="curriculum-foot">
+              <a class="curriculum-link" href="#diniyyah">
+                Jenjang &amp; kitab
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </li>
+          <li class="curriculum" data-reveal>
+            <span class="curriculum-num" aria-hidden="true">03</span>
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <h3 class="curriculum-title">Kurikulum Tahsin</h3>
+            <p>Metode pembelajaran dengan sistem talaqqi berjenjang yang terdiri dari Ula, Wustha, dan Ulya.</p>
+            <div class="curriculum-foot">
+              <a class="curriculum-link" href="#tahsin">
+                Tingkatan &amp; maqro'
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </li>
+          <li class="curriculum" data-reveal>
+            <span class="curriculum-num" aria-hidden="true">04</span>
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></span>
+            <h3 class="curriculum-title">Kurikulum Tahfidz</h3>
+            <p>Kurikulum pilihan bagi santri yang lolos seleksi untuk mulai berkonsentrasi menghafal Al-Qur’an.</p>
+            <div class="curriculum-foot">
+              <a class="curriculum-link" href="#tahfidz">
+                Program takhosus
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <nav class="subnav" aria-label="Isi halaman kurikulum">
+      <div class="subnav-inner">
+        <ol id="subnav-list">
+          <li><a href="#diniyyah"><span class="subnav-letter" aria-hidden="true">A</span>Diniyyah</a></li>
+          <li><a href="#tahsin"><span class="subnav-letter" aria-hidden="true">B</span>Tahsin</a></li>
+          <li><a href="#tahfidz"><span class="subnav-letter" aria-hidden="true">C</span>Tahfidz</a></li>
+          <li><a href="#ekstrakurikuler"><span class="subnav-letter" aria-hidden="true">D</span>Ekstrakurikuler</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- ===== A. Kurikulum Diniyyah ===== -->
+    <section class="section section--first" id="diniyyah" aria-labelledby="diniyyah-title" data-spy="diniyyah">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-eyebrow">A. MADRASAH DINIYYAH</p>
+          <h2 class="ornate-title" id="diniyyah-title">
+            <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+            <span>Kurikulum Diniyyah</span>
+            <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          </h2>
+          <p class="section-lead">Para santri menjalani Madrasah Diniyyah pada pagi hari, pukul 07.30–10.10 setiap hari Senin–Sabtu. Kurikulum Diniyyah memiliki tiga jenjang utama, yaitu Mubtadi, Mutawasith, dan Mutaqoddim, dan setiap jenjang terdiri dari Awwal dan Tsani.</p>
+          <ul class="facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Senin–Sabtu</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>07.30–10.10 WIB</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>3 jenjang, 6 tingkat</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>2 semester per tingkat</li>
+          </ul>
+        </header>
+
+        <!--
+          Mengubah materi: setiap tingkat adalah satu <article class="level-panel">, berisi tabel
+          Semester I dan Semester II (Jenis Pelajaran + Kitab). Tab di atasnya dibuat dari daftar ini.
+        -->
+        <div class="levels" id="levels">
+          <p class="level-hint" id="level-hint" hidden>Pilih tingkat untuk melihat mata pelajaran dan kitab yang dikaji.</p>
+
+          <div class="level-nav" id="level-nav" role="tablist" aria-label="Tingkat Diniyyah" hidden>
+            <div class="level-group" role="none">
+              <span class="level-group-name" aria-hidden="true">Mubtadi</span>
+              <button class="level-tab" type="button" role="tab" id="tab-mubtadi-awwal" aria-controls="mubtadi-awwal" aria-selected="true"><span class="level-tab-num" aria-hidden="true">1</span><span><span class="sr-only">Mubtadi </span>Awwal</span></button>
+              <button class="level-tab" type="button" role="tab" id="tab-mubtadi-tsani" aria-controls="mubtadi-tsani" aria-selected="false" tabindex="-1"><span class="level-tab-num" aria-hidden="true">2</span><span><span class="sr-only">Mubtadi </span>Tsani</span></button>
+            </div>
+            <div class="level-group" role="none">
+              <span class="level-group-name" aria-hidden="true">Mutawasith</span>
+              <button class="level-tab" type="button" role="tab" id="tab-mutawasith-awwal" aria-controls="mutawasith-awwal" aria-selected="false" tabindex="-1"><span class="level-tab-num" aria-hidden="true">3</span><span><span class="sr-only">Mutawasith </span>Awwal</span></button>
+              <button class="level-tab" type="button" role="tab" id="tab-mutawasith-tsani" aria-controls="mutawasith-tsani" aria-selected="false" tabindex="-1"><span class="level-tab-num" aria-hidden="true">4</span><span><span class="sr-only">Mutawasith </span>Tsani</span></button>
+            </div>
+            <div class="level-group" role="none">
+              <span class="level-group-name" aria-hidden="true">Mutaqoddim</span>
+              <button class="level-tab" type="button" role="tab" id="tab-mutaqoddim-awwal" aria-controls="mutaqoddim-awwal" aria-selected="false" tabindex="-1"><span class="level-tab-num" aria-hidden="true">5</span><span><span class="sr-only">Mutaqoddim </span>Awwal</span></button>
+              <button class="level-tab" type="button" role="tab" id="tab-mutaqoddim-tsani" aria-controls="mutaqoddim-tsani" aria-selected="false" tabindex="-1"><span class="level-tab-num" aria-hidden="true">6</span><span><span class="sr-only">Mutaqoddim </span>Tsani</span></button>
+            </div>
+          </div>
+
+          <div class="level-panels" data-reveal>
+            <article class="card level-panel" id="mubtadi-awwal" aria-labelledby="judul-mubtadi-awwal">
+              <header class="level-head">
+                <div>
+                  <p class="level-kicker">Jenjang Mubtadi · Tingkat 1 dari 6</p>
+                  <h3 class="level-title" id="judul-mubtadi-awwal">Mubtadi Awwal</h3>
+                </div>
+                <ol class="level-progress" aria-hidden="true"><li class="is-done"></li><li></li><li></li><li></li><li></li><li></li></ol>
+              </header>
+              <div class="semesters">
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester I</span><span class="caption-count">4 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Risalah Tuntunan Shalat</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Muthala’ah Hadisah 1 dan 2</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Nahwu Wadih 1</td></tr>
+                      <tr><th scope="row">Akhlak</th><td>Durus Akhlak 1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester II</span><span class="caption-count">4 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Fiqh Al-Wadih 1</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Muthala’ah Hadisah 3</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Nahwu Wadih 2</td></tr>
+                      <tr><th scope="row">Akhlak</th><td>Durus Akhlak 2</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <article class="card level-panel" id="mubtadi-tsani" aria-labelledby="judul-mubtadi-tsani">
+              <header class="level-head">
+                <div>
+                  <p class="level-kicker">Jenjang Mubtadi · Tingkat 2 dari 6</p>
+                  <h3 class="level-title" id="judul-mubtadi-tsani">Mubtadi Tsani</h3>
+                </div>
+                <ol class="level-progress" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li></li><li></li><li></li><li></li></ol>
+              </header>
+              <div class="semesters">
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester I</span><span class="caption-count">4 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Fiqh Al-Wadih 2</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Durus Lughah 1</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Nahwu Al-Wadih 3</td></tr>
+                      <tr><th scope="row">Tauhid</th><td>’Aqaid Ad-Diniyah 1–3</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester II</span><span class="caption-count">4 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Fiqh Al-Wadih 3</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Durus Lughah 2</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Amsilah Tashrifiyah</td></tr>
+                      <tr><th scope="row">Akhlak</th><td>’Aqaid Ad-Diniyah 4</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <article class="card level-panel" id="mutawasith-awwal" aria-labelledby="judul-mutawasith-awwal">
+              <header class="level-head">
+                <div>
+                  <p class="level-kicker">Jenjang Mutawasith · Tingkat 3 dari 6</p>
+                  <h3 class="level-title" id="judul-mutawasith-awwal">Mutawasith Awwal</h3>
+                </div>
+                <ol class="level-progress" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li></li><li></li><li></li></ol>
+              </header>
+              <div class="semesters">
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester I</span><span class="caption-count">4 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Yaqut Nafis 1</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Imla dan Mahfuzat 1</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Qawa’id Sharfiyah 1</td></tr>
+                      <tr><th scope="row">Hadist</th><td>Arba’in Nawawi</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester II</span><span class="caption-count">4 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Yaqut Nafis 2</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Insya’ dan Mahfuzat 2</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Qawa’id Sharfiyah 2</td></tr>
+                      <tr><th scope="row">Tarikh</th><td>Khulashoh Nurul Yaqin 1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <article class="card level-panel" id="mutawasith-tsani" aria-labelledby="judul-mutawasith-tsani">
+              <header class="level-head">
+                <div>
+                  <p class="level-kicker">Jenjang Mutawasith · Tingkat 4 dari 6</p>
+                  <h3 class="level-title" id="judul-mutawasith-tsani">Mutawasith Tsani</h3>
+                </div>
+                <ol class="level-progress" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li></li><li></li></ol>
+              </header>
+              <div class="semesters">
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester I</span><span class="caption-count">6 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Yaqut Nafis 3</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Insya’ dan Mahfuzat 3</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Mukhtashar Jiddan 1</td></tr>
+                      <tr><th scope="row">Tarikh</th><td>Khulashoh Nurul Yaqin 2</td></tr>
+                      <tr><th scope="row">Ushul Fikih</th><td>Mabadi Awaliyah 1</td></tr>
+                      <tr><th scope="row">Tafsir</th><td>Tafsir Madrasi 1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester II</span><span class="caption-count">6 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Yaqut Nafis 4</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Qiroah Rasyidah 2</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Mukhtashar Jiddan 2</td></tr>
+                      <tr><th scope="row">Tarikh</th><td>Khulashoh Nurul Yaqin 3</td></tr>
+                      <tr><th scope="row">Qawaid Fiqh</th><td>Mabadi Awaliyah 2</td></tr>
+                      <tr><th scope="row">Tafsir</th><td>Tafsir Madrasi 2</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <article class="card level-panel" id="mutaqoddim-awwal" aria-labelledby="judul-mutaqoddim-awwal">
+              <header class="level-head">
+                <div>
+                  <p class="level-kicker">Jenjang Mutaqoddim · Tingkat 5 dari 6</p>
+                  <h3 class="level-title" id="judul-mutaqoddim-awwal">Mutaqoddim Awwal</h3>
+                </div>
+                <ol class="level-progress" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li></li></ol>
+              </header>
+              <div class="semesters">
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester I</span><span class="caption-count">6 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Fathul Mu’in 1</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Balagoh Wadihah 1</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Mutammimah Jurumiyah 1</td></tr>
+                      <tr><th scope="row">Tauhid</th><td>Jauharoh Tauhid 1</td></tr>
+                      <tr><th scope="row">Ilmu Tafsir</th><td>Ilmu Tafsir</td></tr>
+                      <tr><th scope="row">Ilmu Hadist</th><td>Minhatul Mughist 1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester II</span><span class="caption-count">6 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Fathul Mu’in 2</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Balagoh Wadihah 2</td></tr>
+                      <tr><th scope="row">Ilmu Alat</th><td>Mutammimah Jurumiyah 2</td></tr>
+                      <tr><th scope="row">Tauhid</th><td>Jauharoh Tauhid 2</td></tr>
+                      <tr><th scope="row">Ilmu Tafsir</th><td>Ilmu Tafsir</td></tr>
+                      <tr><th scope="row">Ilmu Hadist</th><td>Minhatul Mughist 2</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <article class="card level-panel" id="mutaqoddim-tsani" aria-labelledby="judul-mutaqoddim-tsani">
+              <header class="level-head">
+                <div>
+                  <p class="level-kicker">Jenjang Mutaqoddim · Tingkat 6 dari 6</p>
+                  <h3 class="level-title" id="judul-mutaqoddim-tsani">Mutaqoddim Tsani</h3>
+                </div>
+                <ol class="level-progress" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li></ol>
+              </header>
+              <div class="semesters">
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester I</span><span class="caption-count">6 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Fathul Mu’in 3</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Balagoh Wadihah 3</td></tr>
+                      <tr><th scope="row">Hadist</th><td>Fathul Qorib fi Targhib wa Tarhib</td></tr>
+                      <tr><th scope="row">Faraid</th><td>Kitabul Faraid</td></tr>
+                      <tr><th scope="row">Akhlak</th><td>Adabul ‘Alim wa Muta’alim</td></tr>
+                      <tr><th scope="row">Tarbiyah</th><td>Ushul Tarbiyah wa Ta’lim</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="semester">
+                  <table class="kitab-table">
+                    <caption><span class="caption-inner"><span class="caption-title">Semester II</span><span class="caption-count">6 pelajaran</span></span></caption>
+                    <thead><tr><th scope="col">Jenis Pelajaran</th><th scope="col">Kitab</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Fikih</th><td>Fathul Mu’in 4</td></tr>
+                      <tr><th scope="row">Bahasa Arab</th><td>Insya’ul ‘Araby</td></tr>
+                      <tr><th scope="row">Hadist</th><td>Fathul Qorib fi Targhib wa Tarhib</td></tr>
+                      <tr><th scope="row">Faraid</th><td>Kitabul Faraid</td></tr>
+                      <tr><th scope="row">Akhlak</th><td>Adabul ‘Alim wa Muta’alim</td></tr>
+                      <tr><th scope="row">Tarbiyah</th><td>Ushul Tarbiyah wa Ta’lim</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tombol tingkat sebelumnya/berikutnya, baru ditampilkan oleh skrip -->
+            <div class="level-pager" id="level-pager" hidden>
+              <button class="pager-btn" type="button" id="level-prev">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+                <span><small>Sebelumnya</small><span class="pager-label"></span></span>
+              </button>
+              <button class="pager-btn pager-btn--next" type="button" id="level-next">
+                <span><small>Berikutnya</small><span class="pager-label"></span></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== B. Kurikulum Tahsin Al-Qur'an ===== -->
+    <section class="section section--cream" id="tahsin" aria-labelledby="tahsin-title" data-spy="tahsin">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-eyebrow">B. MADRASAH TAHSIN</p>
+          <h2 class="ornate-title" id="tahsin-title">
+            <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+            <span>Kurikulum Tahsin <span class="nowrap">Al-Qur’an</span></span>
+            <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          </h2>
+          <p class="section-lead">Para santri wajib mengikuti Madrasah Tahsin Al-Qur’an setiap Selasa–Sabtu. Kurikulumnya berjenjang sesuai kemampuan santri, dengan kelas Ula, Wustha, dan Ulya, serta kelas I’dad (persiapan) bagi santri baru yang belum mampu membaca Al-Qur’an.</p>
+        </header>
+
+        <div class="schedule-cards">
+          <article class="card schedule-card" data-reveal>
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></span>
+            <div class="schedule-text">
+              <strong>Rabu–Sabtu</strong>
+              <span class="schedule-time">18.30–19.30</span>
+              <span class="schedule-note">WIB, setiap malam</span>
+            </div>
+          </article>
+          <article class="card schedule-card" data-reveal>
+            <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-sunrise"/></svg></span>
+            <div class="schedule-text">
+              <strong>Khusus Selasa</strong>
+              <span class="schedule-time">05.30–06.30</span>
+              <span class="schedule-note">WIB, pagi hari</span>
+            </div>
+          </article>
+          <article class="card schedule-card" data-reveal>
+            <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></span>
+            <div class="schedule-text">
+              <strong>Kelas I’dad (persiapan)</strong>
+              <span class="schedule-note">Untuk santri baru yang belum mampu membaca Al-Qur’an, dengan materi Iqro/Kibar.</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="maqro" id="maqro" data-reveal>
+          <!-- Pemilih kelompok hanya untuk layar sempit dan baru ditampilkan oleh skrip -->
+          <div class="table-switch" role="group" aria-label="Tampilkan kelompok maqro'" hidden>
+            <button type="button" data-group="hafalan" aria-pressed="true">Hafalan</button>
+            <button type="button" data-group="bacaan" aria-pressed="false">Bacaan</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="maqro-table" id="maqro-table" data-group="hafalan">
+              <caption class="sr-only">Maqro’ hafalan dan bacaan Al-Qur’an setiap tingkatan Tahsin, per semester ganjil dan genap</caption>
+              <thead>
+                <tr>
+                  <th class="col-no" scope="col" rowspan="2">No</th>
+                  <th class="col-level" scope="col" rowspan="2">Tingkatan</th>
+                  <th class="grp-hafalan grp-start" scope="colgroup" colspan="2">Maqro’ Hafalan</th>
+                  <th class="grp-bacaan grp-start" scope="colgroup" colspan="2">Maqro’ Bacaan</th>
+                </tr>
+                <tr>
+                  <th class="grp-hafalan grp-start" scope="col">Semester Ganjil</th>
+                  <th class="grp-hafalan" scope="col">Semester Genap</th>
+                  <th class="grp-bacaan grp-start" scope="col">Semester Ganjil</th>
+                  <th class="grp-bacaan" scope="col">Semester Genap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-no">1</td>
+                  <th class="col-level" scope="row">I’dad<small>Persiapan</small></th>
+                  <td class="is-idad grp-start" id="idad-cell" colspan="4">Iqro / Kibar</td>
+                </tr>
+                <tr>
+                  <td class="col-no">2</td>
+                  <th class="col-level" scope="row">Ula</th>
+                  <td class="grp-hafalan grp-start"><span class="nowrap">An-Nas</span> – <span class="nowrap">Ad-Duha</span></td>
+                  <td class="grp-hafalan"><span class="nowrap">Al-Lail</span> – <span class="nowrap">Al-Ghasiyah</span></td>
+                  <td class="grp-bacaan grp-start">Yasiin dan <span class="nowrap">Ar-Rahman</span></td>
+                  <td class="grp-bacaan"><span class="nowrap">Al-Waqiah</span> dan <span class="nowrap">Al-Mulk</span></td>
+                </tr>
+                <tr>
+                  <td class="col-no">3</td>
+                  <th class="col-level" scope="row">Wustha</th>
+                  <td class="grp-hafalan grp-start"><span class="nowrap">Al-A’la</span> – <span class="nowrap">An-Naba’</span></td>
+                  <td class="grp-hafalan">Yasiin, <span class="nowrap">Ar-Rahman,</span> <span class="nowrap">Al-Waqiah</span></td>
+                  <td class="grp-bacaan grp-start">Juz 1–2</td>
+                  <td class="grp-bacaan">Juz 3–4</td>
+                </tr>
+                <tr>
+                  <td class="col-no">4</td>
+                  <th class="col-level" scope="row">Ulya A</th>
+                  <td class="grp-hafalan grp-start"><span class="nowrap">As-Sajadah,</span> <span class="nowrap">Ad-Dukhon,</span> <span class="nowrap">Al-Mulk</span></td>
+                  <td class="grp-hafalan"><span class="nowrap">Al-Insan</span> dan <span class="nowrap">ayat-ayat</span> pilihan</td>
+                  <td class="grp-bacaan grp-start">Juz 5–6</td>
+                  <td class="grp-bacaan">Juz 7–8</td>
+                </tr>
+                <tr>
+                  <td class="col-no">5</td>
+                  <th class="col-level" scope="row">Ulya B</th>
+                  <td class="grp-hafalan grp-start">Juz 1</td>
+                  <td class="grp-hafalan">Juz 2</td>
+                  <td class="grp-bacaan grp-start">Juz 9–11</td>
+                  <td class="grp-bacaan">Juz 12–15</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Maqro’ adalah materi yang dihafal dan dibaca santri pada setiap semester.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== C. Takhosus Tahfidz ===== -->
+    <section class="section" id="tahfidz" aria-labelledby="tahfidz-title" data-spy="tahfidz">
+      <div class="container split">
+        <div class="split-copy" data-reveal>
+          <p class="section-eyebrow">C. PROGRAM PILIHAN</p>
+          <h2 class="split-title" id="tahfidz-title">Takhosus <span class="text-gold-deep">Tahfidz</span></h2>
+          <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          <p class="split-text">Takhosus Tahfidz Al-Qur’an disediakan bagi santri yang lolos seleksi. Seleksi diperlukan karena kegiatan asrama yang padat menuntut komitmen, kesungguhan, dan kemampuan. Kegiatan berlangsung setiap Senin–Sabtu dengan dua kali setoran.</p>
+          <ul class="facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-user-check"/></svg>Melalui seleksi</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Senin–Sabtu</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg>2× setoran sehari</li>
+          </ul>
+        </div>
+
+        <div class="tahfidz-cards">
+          <article class="card setoran" data-reveal>
+            <div class="setoran-head">
+              <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-sunrise"/></svg></span>
+              <div>
+                <p class="setoran-label">Setoran pagi</p>
+                <h3 class="card-title">Ziyadah</h3>
+              </div>
+            </div>
+            <p>Santri menyetorkan hafalan baru (3–5 baris, sesuai kemampuan) kepada musyrif/ustadz secara langsung (talaqqi), lengkap dengan koreksi tajwid dan makhraj.</p>
+          </article>
+
+          <article class="card setoran" data-reveal>
+            <div class="setoran-head">
+              <span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></span>
+              <div>
+                <p class="setoran-label">Setoran malam</p>
+                <h3 class="card-title">Muroja’ah</h3>
+              </div>
+            </div>
+            <p>Santri mengulang hafalan yang sudah dimiliki, baik secara mandiri, disimak teman sebaya, maupun (pada hari tertentu) secara berjamaah.</p>
+          </article>
+
+          <article class="target" data-reveal>
+            <p class="target-label">Target hafalan</p>
+            <p class="target-value"><b class="text-gold">3–5</b><span>juz per tahun</span></p>
+            <p>Target ditetapkan secara fleksibel, minimal 3 juz dan maksimal 5 juz per tahun, mengikuti kemampuan dan konsistensi masing-masing santri.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== D. Ekstrakurikuler ===== -->
+    <section class="section section--emerald section--framed" id="ekstrakurikuler" aria-labelledby="ekskul-title" data-spy="ekstrakurikuler">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-eyebrow">D. MINAT &amp; BAKAT</p>
+          <h2 class="ornate-title" id="ekskul-title">
+            <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+            <span>Ekstrakurikuler</span>
+            <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          </h2>
+          <p class="section-lead">Para santri mendapat kegiatan ekstrakurikuler untuk menunjang keterampilan dan bakat mereka. Selain itu, di asrama diadakan Muhadoroh (Public Speaking Club) setiap malam Ahad.</p>
+          <ul class="facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Senin–Jum’at, 16.00–17.00 WIB</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Sabtu, 13.00–14.30 WIB</li>
+          </ul>
+        </header>
+
+        <!-- Jadwal mingguan; data-day mengikuti Date.getDay() (1 = Senin) untuk penanda "Hari ini" -->
+        <ol class="week" role="list">
+          <li class="day" data-day="1" data-reveal>
+            <h3 class="day-head"><span class="day-name">Senin</span><span class="day-time">16.00–17.00</span></h3>
+            <ul class="eskul-list">
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-drum"/></svg></span>
+                <span><span class="eskul-name">Hadroh</span><span class="eskul-meta"><span class="who who--banat">Banat</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Aula</span></span></span>
+              </li>
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+                <span><span class="eskul-name">Memanah</span><span class="eskul-meta"><span class="who who--banin">Banin</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Aula</span></span></span>
+              </li>
+            </ul>
+          </li>
+          <li class="day" data-day="2" data-reveal>
+            <h3 class="day-head"><span class="day-name">Selasa</span><span class="day-time">16.00–17.00</span></h3>
+            <ul class="eskul-list">
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-ball"/></svg></span>
+                <span><span class="eskul-name">Futsal</span><span class="eskul-meta"><span class="who who--banin">Banin</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Lapangan</span></span></span>
+              </li>
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+                <span><span class="eskul-name">Memanah</span><span class="eskul-meta"><span class="who who--banat">Banat</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Aula</span></span></span>
+              </li>
+            </ul>
+          </li>
+          <li class="day" data-day="3" data-reveal>
+            <h3 class="day-head"><span class="day-name">Rabu</span><span class="day-time">16.00–17.00</span></h3>
+            <ul class="eskul-list">
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-drum"/></svg></span>
+                <span><span class="eskul-name">Hadroh</span><span class="eskul-meta"><span class="who who--banat">Banat</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Aula</span></span></span>
+              </li>
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span>
+                <span><span class="eskul-name">Tilawah</span><span class="eskul-meta"><span class="who who--banin">Banin</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Masjid</span></span></span>
+              </li>
+            </ul>
+          </li>
+          <li class="day" data-day="4" data-reveal>
+            <h3 class="day-head"><span class="day-name">Kamis</span><span class="day-time">16.00–17.00</span></h3>
+            <ul class="eskul-list">
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg></span>
+                <span><span class="eskul-name">Kaligrafi</span><span class="eskul-meta"><span class="who who--banat">Banat</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Kelas</span></span></span>
+              </li>
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-drum"/></svg></span>
+                <span><span class="eskul-name">Hadroh</span><span class="eskul-meta"><span class="who who--banin">Banin</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Aula</span></span></span>
+              </li>
+            </ul>
+          </li>
+          <li class="day" data-day="5" data-reveal>
+            <h3 class="day-head"><span class="day-name">Jum’at</span><span class="day-time">16.00–17.00</span></h3>
+            <ul class="eskul-list">
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg></span>
+                <span><span class="eskul-name">Kaligrafi</span><span class="eskul-meta"><span class="who who--banin">Banin</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Kelas</span></span></span>
+              </li>
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span>
+                <span><span class="eskul-name">Tilawah</span><span class="eskul-meta"><span class="who who--banat">Banat</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Aula Banat</span></span></span>
+              </li>
+            </ul>
+          </li>
+          <li class="day" data-day="6" data-reveal>
+            <h3 class="day-head"><span class="day-name">Sabtu</span><span class="day-time">13.00–14.30</span></h3>
+            <ul class="eskul-list">
+              <li class="eskul">
+                <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-tent"/></svg></span>
+                <span><span class="eskul-name">Pramuka</span><span class="eskul-meta"><span class="who who--both">Banin &amp; Banat</span><span class="eskul-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Lapangan</span></span></span>
+              </li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="week-foot">
+          <div class="muhadoroh" id="muhadoroh" data-reveal>
+            <span class="tile tile--gold"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <span>
+              <strong>Muhadoroh (Public Speaking Club)</strong>
+              <span>Setiap malam Ahad di asrama</span>
+            </span>
+          </div>
+          <dl class="legend" data-reveal>
+            <div><dt><span class="who who--banin">Banin</span></dt><dd>santri putra</dd></div>
+            <div><dt><span class="who who--banat">Banat</span></dt><dd>santri putri</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Ajakan ke halaman SPMB ===== -->
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <aside class="cta-card" data-reveal>
+          <div class="cta-copy">
+            <p class="cta-eyebrow">SPMB T.A 2027/2028</p>
+            <h2 class="cta-title" id="cta-title">Siap menjadi santri <span class="text-gold">Al Hidayah?</span></h2>
+            <p class="cta-lead">Lihat fasilitas pondok, kehidupan asrama, pengurus, dan jadwal pendaftaran santri baru.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn--gold" href="spmb.html">
+              INFO SPMB
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="brosur-spmb-hbs-beranda.html">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+              LIHAT BROSUR
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="logo.png" width="240" height="228" alt="Logo Pondok Pesantren Al-Hidayah" loading="lazy">
+      <img class="footer-arabic" src="kaligrafi.png" width="798" height="266" alt="معهد الهداية التربوي الإسلامي" lang="ar" loading="lazy">
+      <span class="footer-name">AL HIDAYAH BOARDING SCHOOL</span>
+    </div>
+  </footer>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Animasi muncul dipasang paling awal: jika ada skrip lain yang gagal, konten tetap tampil
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      // Jeda bertingkat dihitung per kelompok yang muncul bersamaan, agar elemen yang baru
+      // terlihat saat digulir tidak menunggu jeda milik animasi pembuka
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+          entry.target.style.setProperty("--delay", `${Math.min(index, 6) * 0.07}s`);
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.1 });
+      revealItems.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Navbar: transparan di atas judul halaman, padat setelah digulir; menu lipat di HP
+    const nav = document.getElementById("nav");
+    const menu = document.getElementById("menu");
+    const menuToggle = document.getElementById("menu-toggle");
+    const setMenu = (open) => {
+      nav.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    };
+    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
+    });
+
+    // Navigasi bagian: tautan bagian yang sedang dibaca ditandai dan digeser agar terlihat
+    const subnavList = document.getElementById("subnav-list");
+    const subnavLinks = Array.from(subnavList.querySelectorAll("a"));
+    const setCurrentSection = (key) => {
+      subnavLinks.forEach((link) => {
+        const isCurrent = link.getAttribute("href") === `#${key}`;
+        if (!isCurrent) {
+          link.removeAttribute("aria-current");
+          return;
+        }
+        if (link.getAttribute("aria-current") === "true") return;
+        link.setAttribute("aria-current", "true");
+        const left = link.offsetLeft - (subnavList.clientWidth - link.offsetWidth) / 2;
+        subnavList.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setCurrentSection(entry.target.dataset.spy);
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      document.querySelectorAll("[data-spy]").forEach((section) => spy.observe(section));
+    }
+
+    // Tingkat Diniyyah sebagai tab. Tanpa JS seluruh tingkat tetap tampil berurutan.
+    const levels = document.getElementById("levels");
+    const levelNav = document.getElementById("level-nav");
+    const levelTabs = Array.from(levelNav.querySelectorAll('[role="tab"]'));
+    const levelPanels = levelTabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+    const levelPager = document.getElementById("level-pager");
+    const prevButton = document.getElementById("level-prev");
+    const nextButton = document.getElementById("level-next");
+    const levelName = (index) => levelPanels[index].querySelector(".level-title").textContent.trim();
+    let levelIndex = 0;
+
+    // Alamat kurikulum-pondok.html#mutawasith-awwal agar tingkat tertentu bisa dibagikan
+    const setHash = (hash) => {
+      try {
+        history.replaceState(null, "", hash);
+      } catch (error) {
+        // Sebagian browser menolak replaceState untuk file lokal: tab tetap berjalan
+      }
+    };
+
+    const selectLevel = (index, options = {}) => {
+      levelIndex = index;
+      levelTabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        levelPanels[i].hidden = !active;
+      });
+      prevButton.disabled = index === 0;
+      nextButton.disabled = index === levelTabs.length - 1;
+      prevButton.querySelector(".pager-label").textContent = index > 0 ? levelName(index - 1) : "";
+      nextButton.querySelector(".pager-label").textContent = index < levelTabs.length - 1 ? levelName(index + 1) : "";
+      if (options.focusTab) levelTabs[index].focus();
+      if (options.updateHash) setHash(`#${levelPanels[index].id}`);
+    };
+
+    levelPanels.forEach((panel, i) => {
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", levelTabs[i].id);
+      panel.tabIndex = 0;
+    });
+
+    levelTabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => selectLevel(i, { updateHash: true }));
+      tab.addEventListener("keydown", (event) => {
+        const last = levelTabs.length - 1;
+        const keys = {
+          ArrowRight: i === last ? 0 : i + 1,
+          ArrowDown: i === last ? 0 : i + 1,
+          ArrowLeft: i === 0 ? last : i - 1,
+          ArrowUp: i === 0 ? last : i - 1,
+          Home: 0,
+          End: last,
+        };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        selectLevel(keys[event.key], { focusTab: true, updateHash: true });
+      });
+    });
+
+    // Tombol bawah membawa pembaca kembali ke deretan tab agar tingkat baru terbaca dari atas
+    const stepLevel = (direction) => {
+      selectLevel(levelIndex + direction, { updateHash: true });
+      levelNav.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    };
+    prevButton.addEventListener("click", () => stepLevel(-1));
+    nextButton.addEventListener("click", () => stepLevel(1));
+
+    const linkedLevel = levelPanels.findIndex((panel) => `#${panel.id}` === location.hash);
+    selectLevel(Math.max(linkedLevel, 0));
+    levelNav.hidden = false;
+    levelPager.hidden = false;
+    document.getElementById("level-hint").hidden = false;
+    levels.classList.add("is-enhanced");
+
+    // Tautan langsung ke sebuah tingkat: gulir ke deretan tab setelah tata letak tab terpasang
+    if (linkedLevel >= 0) {
+      window.addEventListener("load", () => levelNav.scrollIntoView({ block: "start" }));
+    }
+
+    // Tabel maqro' Tahsin di layar sempit: satu kelompok per tampilan, dipilih lewat tombol
+    const maqro = document.getElementById("maqro");
+    const maqroTable = document.getElementById("maqro-table");
+    const maqroSwitch = maqro.querySelector(".table-switch");
+    const maqroButtons = Array.from(maqroSwitch.querySelectorAll("[data-group]"));
+    const idadCell = document.getElementById("idad-cell");
+    const narrow = window.matchMedia("(max-width: 759px)");
+    // Sel I'dad menyatu di keempat kolom; di HP hanya dua kolom yang tampil
+    const syncIdad = () => { idadCell.colSpan = narrow.matches ? 2 : 4; };
+    maqroButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        maqroTable.dataset.group = button.dataset.group;
+        maqroButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      });
+    });
+    if (narrow.addEventListener) narrow.addEventListener("change", syncIdad);
+    else narrow.addListener(syncIdad);
+    syncIdad();
+    maqroSwitch.hidden = false;
+    maqro.classList.add("is-enhanced");
+
+    // Hari ini menurut waktu pondok (WIB), di mana pun halaman dibuka
+    const jakartaDay = () => {
+      try {
+        const name = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jakarta", weekday: "short" }).format(new Date());
+        return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(name);
+      } catch (error) {
+        return new Date().getDay();
+      }
+    };
+
+    // Jadwal ekstrakurikuler: kartu hari ini ditandai; Sabtu malam adalah malam Ahad (Muhadoroh)
+    const today = jakartaDay();
+    const addBadge = (el, text) => {
+      const badge = document.createElement("span");
+      badge.className = "today-badge";
+      badge.textContent = text;
+      el.append(badge);
+    };
+    document.querySelectorAll(".day[data-day]").forEach((day) => {
+      if (Number(day.dataset.day) !== today) return;
+      day.classList.add("is-today");
+      day.setAttribute("aria-current", "date");
+      addBadge(day.querySelector(".day-head"), "Hari ini");
+    });
+    if (today === 6) {
+      const muhadoroh = document.getElementById("muhadoroh");
+      muhadoroh.classList.add("is-today");
+      addBadge(muhadoroh, "Malam ini");
+    }
+  </script>
+</body>
+</html>

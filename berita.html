@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BERITA | AL HIDAYAH BOARDING SCHOOL</title>
+  <meta name="description" content="Berita terkini Pondok Pesantren Al Hidayah: informasi penerimaan santri baru, prestasi santri, dan kegiatan pondok.">
+  <meta name="theme-color" content="#062419">
+  <meta property="og:title" content="BERITA TERKINI | AL HIDAYAH BOARDING SCHOOL">
+  <meta property="og:description" content="Informasi penerimaan santri baru, prestasi santri, dan kegiatan Pondok Pesantren Al Hidayah.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="logo.png">
+
+  <!-- Penanda JS dipasang sedini mungkin: animasi muncul hanya aktif bila JS berjalan -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Gaya mengikuti tentang-pondok.html: folder aset/ harus ikut diunggah bersama file ini */
+    :root {
+      --ornament: url("ornamen.png");
+      --pattern: url("pola.png");
+      --pattern-gold: url("pola-emas.png");
+
+      --emerald-950: #031a13;
+      --emerald-900: #062419;
+      --emerald-850: #082d20;
+      --emerald-800: #0b3a2a;
+      --emerald-700: #0f4a36;
+      --emerald-600: #156044;
+      --emerald-100: #e3efe8;
+      --gold-300: #f2d488;
+      --gold-400: #e8c15f;
+      --gold-500: #d4a43c;
+      --ivory: #fbf8f1;
+      --cream: #fbf1d8;
+      --ink: #0f2019;
+      --ink-soft: #52625a;
+      --line: #ebe3cf;
+
+      --gold-gradient: linear-gradient(135deg, #f8e7b0 0%, #e8c15f 40%, #c9952f 75%, #f2d488 100%);
+      --btn-gold: linear-gradient(135deg, #f7dc8c 0%, #e6ba57 50%, #cf9a36 100%);
+      --ease-out: cubic-bezier(0.2, 0.65, 0.2, 1);
+
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+
+      --radius: 20px;
+      --radius-lg: 28px;
+      --shadow-lg: 0 30px 60px -24px rgba(3, 26, 19, 0.45);
+      --shadow-card: 0 26px 50px -30px rgba(91, 64, 8, 0.5), 0 0 0 1px rgba(212, 164, 60, 0.18);
+      --nav-h: 72px;
+      --gutter: clamp(20px, 5vw, 40px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      /* Navbar fixed: anchor berita (#id) tidak boleh tertutup navbar */
+      scroll-padding-top: calc(var(--nav-h) + 16px);
+    }
+
+    /* Halaman dikunci selagi penampil berita terbuka. Lebar scrollbar yang hilang diganti
+       padding agar isi halaman dan navbar tidak bergeser (diisi skrip lewat --scrollbar) */
+    html.is-locked { overflow: hidden; }
+
+    html.is-locked body,
+    html.is-locked .nav { padding-right: var(--scrollbar, 0px); }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      color: var(--ink);
+      background: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    h1, h2, h3, p, figure { margin: 0; }
+
+    /* Atribut hidden harus menang atas display milik kelas (kartu yang tersaring) */
+    [hidden] { display: none !important; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(100% - 2 * var(--gutter), 1180px);
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .text-gold {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Garis hias emas dari versi Canva (viewBox berasio 6847 : 330) */
+    .divider {
+      --w: 150px;
+      display: block;
+      flex: none;
+      width: var(--w);
+      height: calc(var(--w) / 20.74);
+      fill: currentColor;
+    }
+
+    /* Ikon garis bergaya Lucide dari sprite di awal <body> */
+    .icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 30px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 999px;
+      font: 700 15px/1.2 var(--font-sans);
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn--gold {
+      background: var(--btn-gold);
+      color: #1d1503;
+      box-shadow: 0 14px 30px -12px rgba(207, 154, 54, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn--gold:hover { box-shadow: 0 20px 36px -12px rgba(207, 154, 54, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+
+    /* Kilau yang menyapu tombol saat disorot */
+    .btn--gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 0.7s ease;
+    }
+
+    .btn--gold:hover::after { transform: translateX(120%); }
+
+    /* Tombol sekunder di atas latar hijau */
+    .btn--ghost {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--gold-400);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Tombol sekunder di atas latar terang */
+    .btn--outline {
+      border: 1px solid rgba(15, 74, 54, 0.28);
+      background: #ffffff;
+      color: var(--emerald-800);
+    }
+
+    .btn--outline:hover { border-color: var(--emerald-700); }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: 10px 22px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+
+    .btn .icon { stroke-width: 2.2; }
+
+    /* ---------- Navbar ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: var(--nav-h);
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(3, 26, 19, 0.6), rgba(3, 26, 19, 0));
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .nav.is-scrolled,
+    .nav.is-open {
+      background: rgba(6, 36, 25, 0.86);
+      box-shadow: 0 1px 0 rgba(232, 193, 95, 0.18), 0 14px 30px -18px rgba(0, 0, 0, 0.6);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      backdrop-filter: blur(14px) saturate(1.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 44px;
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-name {
+      max-width: 13em;
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.14em;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .menu a,
+    .menu span {
+      position: relative;
+      padding: 10px 14px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* FAQ memang bukan tautan di versi Canva */
+    .menu span { color: rgba(255, 255, 255, 0.5); cursor: default; }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold-400);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .menu a:hover { color: #ffffff; }
+    .menu a:hover::after { transform: scaleX(1); }
+
+    .menu-toggle {
+      display: none;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .bars,
+    .bars::before,
+    .bars::after {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.25s ease, background-color 0.2s ease;
+    }
+
+    .bars { position: relative; }
+
+    .bars::before,
+    .bars::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .bars::before { top: -6px; }
+    .bars::after { top: 6px; }
+    .nav.is-open .bars { background-color: transparent; }
+    .nav.is-open .bars::before { transform: translateY(6px) rotate(45deg); }
+    .nav.is-open .bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+    @media (max-width: 979px) {
+      .menu-toggle { display: grid; }
+
+      .menu {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px var(--gutter) 22px;
+        border-bottom: 1px solid rgba(232, 193, 95, 0.2);
+        background: rgba(6, 36, 25, 0.97);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      }
+
+      .nav.is-open .menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .menu a,
+      .menu span {
+        padding: 15px 2px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 17px;
+      }
+
+      .menu a::after { display: none; }
+    }
+
+    /* ---------- Judul halaman ---------- */
+    .page-hero {
+      position: relative;
+      isolation: isolate;
+      padding: calc(var(--nav-h) + clamp(36px, 6vw, 64px)) 0 clamp(84px, 10vw, 116px);
+      overflow: hidden;
+      background:
+        radial-gradient(50% 60% at 50% 0%, rgba(232, 193, 95, 0.16) 0%, rgba(232, 193, 95, 0) 100%),
+        radial-gradient(120% 100% at 50% 0%, var(--emerald-600) 0%, var(--emerald-800) 50%, var(--emerald-950) 100%);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center top / 900px auto repeat;
+      opacity: 0.05;
+    }
+
+    .page-hero-content {
+      display: grid;
+      justify-items: center;
+    }
+
+    .eyebrow {
+      /* padding-left mengimbangi letter-spacing di huruf terakhir agar tetap di tengah */
+      padding-left: 0.4em;
+      color: var(--gold-300);
+      font-size: clamp(12px, 1.4vw, 14px);
+      font-weight: 800;
+      letter-spacing: 0.4em;
+    }
+
+    .page-title {
+      margin-top: 14px;
+      font-size: clamp(38px, 8vw, 80px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      word-spacing: 0.1em;
+      text-transform: uppercase;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.45));
+    }
+
+    .page-hero .divider {
+      --w: clamp(120px, 20vw, 200px);
+      margin: 22px 0 18px;
+      color: var(--gold-400);
+    }
+
+    .page-lead {
+      max-width: 38ch;
+      color: rgba(255, 255, 255, 0.9);
+      font-family: var(--font-serif);
+      font-size: clamp(17px, 2vw, 21px);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .breadcrumb { margin-top: 26px; }
+
+    .breadcrumb ol {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin: 0;
+      padding: 5px;
+      border: 1px solid rgba(232, 193, 95, 0.35);
+      border-radius: 999px;
+      background: rgba(3, 26, 19, 0.35);
+      list-style: none;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .breadcrumb li {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .breadcrumb a,
+    .breadcrumb [aria-current] {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .breadcrumb a {
+      color: rgba(255, 255, 255, 0.85);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .breadcrumb a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .breadcrumb [aria-current] {
+      background: rgba(232, 193, 95, 0.16);
+      color: var(--gold-300);
+    }
+
+    .breadcrumb .icon { width: 16px; height: 16px; }
+    .breadcrumb .crumb-sep { color: rgba(232, 193, 95, 0.7); }
+
+    @media (min-width: 768px) {
+      /* Strip ornamen emas di tepi layar, seperti bingkai di halaman Tentang Pondok */
+      .page-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          var(--ornament) left top / 56px auto repeat-y,
+          var(--ornament) right top / 56px auto repeat-y;
+        opacity: 0.35;
+      }
+    }
+
+    /* ---------- Daftar berita ---------- */
+    .archive {
+      position: relative;
+      isolation: isolate;
+      /* Naik menumpuk tepi bawah hero dengan sudut membulat */
+      margin-top: -36px;
+      padding: clamp(40px, 5vw, 60px) 0 clamp(72px, 10vw, 120px);
+      border-radius: 36px 36px 0 0;
+      background: var(--ivory);
+    }
+
+    .archive::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: var(--pattern-gold) center top / 900px auto repeat;
+      opacity: 0.07;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      margin-bottom: clamp(28px, 4vw, 40px);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 6px 8px 6px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 10px 22px -18px rgba(3, 26, 19, 0.6);
+      color: var(--emerald-800);
+      font: 600 14.5px/1.2 var(--font-sans);
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .chip-count {
+      display: grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--emerald-800);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .chip[aria-pressed="true"] {
+      border-color: var(--emerald-800);
+      background: var(--emerald-800);
+      color: #ffffff;
+    }
+
+    .chip[aria-pressed="true"] .chip-count {
+      background: var(--gold-400);
+      color: #1d1503;
+    }
+
+    .result-count {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-weight: 500;
+    }
+
+    .news-grid {
+      display: grid;
+      gap: clamp(20px, 2.6vw, 32px);
+    }
+
+    .news-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .news-media {
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--emerald-800);
+    }
+
+    .news-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    /* Foto lanskap pramuka: fokus ke santri dan pialanya */
+    .news-media--focus img { object-position: 57% 50%; }
+
+    .news-zoom {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      background: rgba(3, 26, 19, 0.55);
+      color: #ffffff;
+      opacity: 0;
+      transform: scale(0.85);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .news-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 10px 8px;
+    }
+
+    .news-meta,
+    .viewer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tag--pengumuman { background: var(--emerald-800); color: var(--gold-300); }
+    .tag--prestasi { background: var(--btn-gold); color: #1d1503; }
+    .tag--kegiatan { background: var(--emerald-100); color: var(--emerald-700); }
+
+    .news-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .news-info .icon {
+      width: 16px;
+      height: 16px;
+      color: var(--gold-500);
+    }
+
+    .news-title {
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .news-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Seluruh kartu dapat diklik lewat satu tautan judul: satu tab stop per kartu */
+    .news-title a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: var(--radius-lg);
+    }
+
+    .news-title a:focus-visible { outline: none; }
+
+    .news-title a:focus-visible::after {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 4px;
+    }
+
+    .news-excerpt {
+      display: -webkit-box;
+      overflow: hidden;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+
+    .news-cta {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+      color: var(--emerald-700);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .news-cta .icon { transition: transform 0.25s ease; }
+
+    /* Ringkasan jadwal di kartu utama */
+    .news-points {
+      display: grid;
+      gap: 8px;
+      margin: 2px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--ivory);
+      list-style: none;
+    }
+
+    .news-points li {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2px 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .news-points strong { color: var(--emerald-800); }
+
+    .news-points span {
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 640px) {
+      .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      /* Kartu utama melebar dengan poster di kiri dan teks di kanan */
+      .news-card--featured {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        gap: clamp(18px, 3vw, 36px);
+        padding: 14px;
+      }
+
+      /* Panel poster setinggi kartu: poster utuh tanpa terpotong meski baris lebih tinggi */
+      .news-card--featured .news-media {
+        flex: 0 0 48%;
+        display: grid;
+        place-items: center;
+        aspect-ratio: auto;
+        padding: clamp(14px, 2.2vw, 26px);
+        background: radial-gradient(120% 90% at 50% 0%, var(--emerald-600) 0%, var(--emerald-800) 55%, var(--emerald-950) 100%);
+      }
+
+      .news-card--featured .news-media::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--pattern) center / 520px auto repeat;
+        opacity: 0.08;
+      }
+
+      .news-card--featured .news-media img {
+        height: auto;
+        aspect-ratio: 4 / 5;
+        border-radius: 12px;
+        box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.7);
+      }
+
+      .news-card--featured .news-body {
+        align-self: stretch;
+        justify-content: center;
+        gap: 16px;
+        padding: 16px clamp(8px, 2.4vw, 28px) 16px 0;
+      }
+
+      .news-card--featured .news-title {
+        font-family: var(--font-serif);
+        font-size: clamp(26px, 3vw, 36px);
+        line-height: 1.2;
+      }
+
+      .news-card--featured .news-excerpt {
+        display: block;
+        -webkit-line-clamp: unset;
+        line-clamp: none;
+      }
+
+      .news-card--featured .news-cta { margin-top: 4px; }
+    }
+
+    @media (min-width: 1024px) {
+      .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .news-card--featured { grid-column: span 2; }
+    }
+
+    /* ---------- Ajakan SPMB ---------- */
+    .cta-card {
+      --orn: 26px;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      margin-top: clamp(56px, 8vw, 96px);
+      padding: clamp(40px, 6vw, 64px) calc(var(--orn) + clamp(18px, 5vw, 64px));
+      overflow: hidden;
+      border: 1px solid rgba(232, 193, 95, 0.28);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(120% 140% at 0% 0%, var(--emerald-600) 0%, var(--emerald-800) 45%, var(--emerald-950) 100%);
+      box-shadow: var(--shadow-lg);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.07;
+    }
+
+    /* Strip ornamen emas Canva di kedua sisi kartu */
+    .cta-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        var(--ornament) left top / var(--orn) auto repeat-y,
+        var(--ornament) right top / var(--orn) auto repeat-y;
+      opacity: 0.6;
+    }
+
+    .cta-copy {
+      display: grid;
+      justify-items: inherit;
+      gap: 12px;
+    }
+
+    .cta-eyebrow {
+      color: var(--gold-300);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+    }
+
+    .cta-title {
+      font-size: clamp(26px, 3.4vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .cta-lead {
+      max-width: 46ch;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 15.5px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 14px;
+    }
+
+    /* HP: ornamen lebih ramping dan tombol selebar kartu agar label tidak terpotong dua baris */
+    @media (max-width: 479px) {
+      .cta-card { --orn: 18px; }
+
+      .cta-actions {
+        flex-direction: column;
+        align-self: stretch;
+      }
+
+      .cta-actions .btn { padding-inline: 20px; }
+    }
+
+    @media (min-width: 900px) {
+      .cta-card {
+        --orn: 44px;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .cta-actions {
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      position: relative;
+      isolation: isolate;
+      padding: 52px 0 44px;
+      border-top: 1px solid rgba(232, 193, 95, 0.2);
+      background: var(--emerald-950);
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 700px auto repeat;
+      opacity: 0.04;
+    }
+
+    .footer-inner {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .footer-logo { width: 64px; height: auto; }
+    .footer-arabic { width: min(70vw, 260px); height: auto; }
+
+    .footer-name {
+      color: var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+    }
+
+    /* ---------- Penampil berita (dialog) ---------- */
+    /* HP: layar penuh dan seluruh panel digulir. Desktop: panel dua kolom di tengah layar */
+    .viewer {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .viewer[open] { display: grid; }
+
+    .viewer::backdrop {
+      background: rgba(2, 16, 11, 0.8);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .viewer-panel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--ivory);
+    }
+
+    .viewer-close {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      background: rgba(3, 26, 19, 0.62);
+      color: #ffffff;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: background-color 0.2s ease;
+    }
+
+    .viewer-close:hover { background: rgba(3, 26, 19, 0.85); }
+    .viewer-close .icon { width: 20px; height: 20px; }
+
+    .viewer-media {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      padding: 68px 16px 24px;
+      background: radial-gradient(120% 90% at 50% 0%, var(--emerald-600) 0%, var(--emerald-800) 50%, var(--emerald-950) 100%);
+    }
+
+    .viewer-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--pattern) center / 600px auto repeat;
+      opacity: 0.06;
+    }
+
+    .viewer-media img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 78vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.75);
+      transition: opacity 0.3s ease;
+    }
+
+    .viewer-media.is-loading img { opacity: 0; }
+
+    .viewer-body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-scroll { padding: 26px 20px 28px; }
+
+    .viewer-title {
+      margin-top: 14px;
+      color: var(--emerald-800);
+      font-family: var(--font-serif);
+      font-size: clamp(25px, 2.6vw, 32px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .viewer .divider {
+      margin: 18px 0 22px;
+      color: var(--gold-500);
+    }
+
+    .viewer-content {
+      display: grid;
+      gap: 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .viewer-content h3 {
+      margin: 12px 0 -4px;
+      color: var(--emerald-700);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .viewer-bar {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .viewer-step,
+    .viewer-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--emerald-800);
+      font: 600 14px/1 var(--font-sans);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .viewer-step { padding: 0; }
+    .viewer-step:disabled { opacity: 0.4; cursor: default; }
+
+    .viewer-count {
+      min-width: 52px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    /* Layar sempit: tombol aksi hanya ikon, labelnya tetap terbaca pembaca layar */
+    @media (max-width: 479px) {
+      .viewer-action { padding: 0; }
+
+      .viewer-action span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .viewer { padding: clamp(20px, 3vw, 40px); }
+      .viewer[open] { place-items: center; }
+
+      .viewer-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        width: min(1120px, 100%);
+        height: min(860px, 100%);
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.8);
+      }
+
+      .viewer-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+      }
+
+      .viewer-media {
+        grid-template-rows: minmax(0, 1fr);
+        min-height: 0;
+        padding: 32px;
+      }
+
+      .viewer-media img { max-height: 100%; }
+
+      .viewer-body { min-height: 0; }
+
+      .viewer-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 40px 44px 32px;
+      }
+
+      /* Ruang untuk tombol tutup di pojok kanan atas */
+      .viewer-meta { padding-right: 56px; }
+
+      .viewer-bar {
+        position: static;
+        padding: 12px 20px;
+        background: #ffffff;
+      }
+    }
+
+    /* ---------- Isi rincian berita ---------- */
+    .timeline,
+    .checklist,
+    .programs,
+    .awards,
+    .contacts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 8px;
+      width: 2px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--gold-400), var(--emerald-600));
+    }
+
+    .timeline li {
+      position: relative;
+      display: grid;
+      line-height: 1.5;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: -30px;
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--gold-400);
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .timeline strong { color: var(--emerald-800); }
+    .timeline span { color: var(--ink-soft); font-size: 14.5px; }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist li {
+      position: relative;
+      padding-left: 34px;
+      line-height: 1.55;
+    }
+
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--emerald-700) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2d488' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat;
+    }
+
+    .programs,
+    .awards,
+    .contacts,
+    .facts {
+      display: grid;
+      gap: 10px;
+    }
+
+    .programs li {
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold-500);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .programs strong {
+      display: block;
+      color: var(--emerald-800);
+      font-size: 15px;
+    }
+
+    .awards li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .awards strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15.5px;
+    }
+
+    .medal {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 17px;
+      font-weight: 800;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12), 0 6px 14px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    .medal--2 { background: linear-gradient(145deg, #f4f6f8, #a9b3bb); color: #3d4852; }
+    .medal--3 { background: linear-gradient(145deg, #f3c08f, #b86a2c); color: #ffffff; }
+
+    .facts { margin: 0; }
+
+    .facts div {
+      display: grid;
+      gap: 2px 16px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .facts dt {
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .facts dd {
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    @media (min-width: 480px) {
+      .facts div {
+        grid-template-columns: 130px minmax(0, 1fr);
+        align-items: baseline;
+      }
+    }
+
+    .contacts a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--emerald-600), var(--emerald-900));
+      color: var(--gold-400);
+    }
+
+    .contacts strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .contacts small {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Efek sorot hanya untuk perangkat ber-mouse agar tidak "menempel" setelah diketuk di HP */
+    @media (hover: hover) {
+      .chip:not([aria-pressed="true"]):hover { border-color: var(--gold-500); }
+
+      .news-card:hover {
+        box-shadow: 0 34px 60px -30px rgba(91, 64, 8, 0.6), 0 0 0 1px rgba(212, 164, 60, 0.45);
+        transform: translateY(-4px);
+      }
+
+      .news-card:hover .news-media img { transform: scale(1.05); }
+      .news-card:hover .news-zoom { opacity: 1; transform: none; }
+      .news-card:hover .news-cta .icon { transform: translateX(4px); }
+
+      .viewer-step:not(:disabled):hover,
+      .viewer-action:hover {
+        border-color: var(--gold-500);
+        background: var(--cream);
+      }
+
+      .contacts a:hover {
+        border-color: var(--gold-500);
+        box-shadow: 0 12px 24px -18px rgba(3, 26, 19, 0.5);
+      }
+    }
+
+    /* ---------- Animasi ---------- */
+    /* translate (bukan transform) supaya tidak bentrok dengan efek hover kartu */
+    .js [data-reveal] {
+      opacity: 0;
+      translate: 0 28px;
+      transition:
+        opacity 0.9s var(--ease-out) var(--delay, 0s),
+        translate 0.9s var(--ease-out) var(--delay, 0s),
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .js [data-reveal].is-visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .viewer[open] .viewer-panel { animation: viewer-in 0.45s var(--ease-out); }
+    .viewer[open]::backdrop { animation: fade-in 0.3s ease; }
+
+    @keyframes viewer-in {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+    }
+
+    /* Perpindahan kartu saat kategori disaring (View Transitions API) */
+    ::view-transition-group(*) {
+      animation-duration: 0.4s;
+      animation-timing-function: cubic-bezier(0.2, 0.65, 0.2, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .js [data-reveal] {
+        opacity: 1;
+        translate: none;
+        transition: none;
+      }
+
+      .btn,
+      .chip,
+      .news-card,
+      .news-media img,
+      .news-zoom,
+      .news-cta .icon,
+      .viewer-media img { transition: none; }
+
+      .btn:hover,
+      .news-card:hover,
+      .news-card:hover .news-media img,
+      .news-card:hover .news-cta .icon { transform: none; }
+
+      .viewer[open] .viewer-panel,
+      .viewer[open]::backdrop { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="divider" viewBox="672.4 3931.0 6847.1 330.1">
+      <path fill-rule="evenodd" transform="translate(-863.569 1213.15)" d="M5120,2882.85L4954.95,2717.8L4789.9,2882.85L4954.95,3047.89L5120,2882.85ZM3233.87,2838.29L3211.78,2920.73L4721.1,2949.69L4665.16,2882.85L4721.1,2816L3233.87,2838.29ZM6685.27,2927.4L6707.36,2844.97L5198.03,2816L5253.98,2882.85L5198.03,2949.69L6685.27,2927.4ZM6773.28,2846.23L6831.16,2847.34L6810.21,2925.53L6751.8,2926.41L6773.28,2846.23ZM6897.09,2848.61L6954.96,2849.72L6935.15,2923.66L6876.74,2924.53L6897.09,2848.61ZM7020.89,2850.98L7078.76,2852.09L7060.09,2921.79L7001.68,2922.66L7020.89,2850.98ZM7144.69,2853.36L7202.56,2854.47L7185.03,2919.91L7126.62,2920.79L7144.69,2853.36ZM3145.85,2919.46L3087.98,2918.35L3108.93,2840.16L3167.34,2839.28L3145.85,2919.46ZM7251.56,2918.92L8383.14,2901.96L8383.14,2877.13L7268.49,2855.73L7251.56,2918.92ZM3022.05,2917.09L2964.18,2915.97L2983.99,2842.03L3042.4,2841.16L3022.05,2917.09ZM2898.25,2914.71L2840.38,2913.6L2859.05,2843.91L2917.46,2843.03L2898.25,2914.71ZM2774.45,2912.33L2716.58,2911.22L2734.11,2845.78L2792.52,2844.9L2774.45,2912.33ZM2667.58,2846.78L1536,2863.73L1536,2888.57L2650.65,2909.96L2667.58,2846.78Z"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <path d="M8 2v4M16 2v4"/>
+      <rect width="18" height="18" x="3" y="4" rx="2"/>
+      <path d="M3 10h18"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <circle cx="18" cy="5" r="3"/>
+      <circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/>
+      <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="tentang-pondok.html">
+        <img src="logo.png" width="240" height="228" alt="Logo Pondok Pesantren Al-Hidayah">
+        <span class="brand-name">AL HIDAYAH BOARDING SCHOOL</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Navigasi utama">
+        <a href="tentang-pondok.html">Beranda</a>
+        <a href="https://englishsubject-ophee.my.canva.site/al-hidayah-boarding-school#page-1">Kurikulum Pondok</a>
+        <a href="https://englishsubject-ophee.my.canva.site/al-hidayah-boarding-school#page-2">SPMB</a>
+        <a href="tentang-pondok.html#kontak">Kontak</a>
+        <span>FAQ</span>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container page-hero-content">
+        <p class="eyebrow" data-reveal>KABAR PONDOK</p>
+        <h1 class="page-title" id="page-title" data-reveal><span class="text-gold">Berita Terkini</span></h1>
+        <svg class="divider" aria-hidden="true" data-reveal><use href="#divider"/></svg>
+        <p class="page-lead" data-reveal>Ikuti kabar terbaru seputar kegiatan, prestasi santri, dan penerimaan santri baru di Pondok Pesantren Al Hidayah.</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-reveal>
+          <ol>
+            <li>
+              <a href="tentang-pondok.html">
+                <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
+                Beranda
+              </a>
+            </li>
+            <li>
+              <svg class="icon crumb-sep" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              <span aria-current="page">Berita</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="archive" aria-label="Daftar berita">
+      <div class="container">
+        <!-- Penyaring hanya berfungsi dengan JS, jadi baru ditampilkan oleh skrip -->
+        <div class="toolbar" id="toolbar" hidden>
+          <div class="filters" role="group" aria-label="Saring berdasarkan kategori">
+            <button class="chip" type="button" data-filter="semua" aria-pressed="true">Semua <span class="chip-count"></span></button>
+            <button class="chip" type="button" data-filter="pengumuman" aria-pressed="false">Pengumuman <span class="chip-count"></span></button>
+            <button class="chip" type="button" data-filter="prestasi" aria-pressed="false">Prestasi <span class="chip-count"></span></button>
+            <button class="chip" type="button" data-filter="kegiatan" aria-pressed="false">Kegiatan <span class="chip-count"></span></button>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <!--
+          Menambah berita: salin satu <article> lalu sesuaikan id (untuk tautan langsung
+          berita.html#id), data-category (pengumuman / prestasi / kegiatan), gambar, judul,
+          ringkasan, dan rincian di .news-detail. Jumlah per kategori dihitung otomatis.
+        -->
+        <div class="news-grid">
+          <article class="news-card news-card--featured" id="spmb-2027-2028" data-category="pengumuman" data-reveal>
+            <div class="news-media">
+              <img src="berita-spmb-720.jpg.jpeg"  width="720" height="900" fetchpriority="high" decoding="async" alt="Poster Sistem Penerimaan Murid Baru Al Hidayah Boarding School T.A 2027/2028">
+              <span class="news-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="tag tag--pengumuman">Pengumuman</span>
+                <span class="news-info">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <span><time datetime="2026-10">Okt 2026</time> – <time datetime="2027-06">Jun 2027</time></span>
+                </span>
+              </div>
+              <h2 class="news-title"><a href="berita-spmb.jpg.jpeg" data-open>Sistem Penerimaan Murid Baru T.A 2027/2028</a></h2>
+              <p class="news-excerpt">Pendaftaran santri baru Al Hidayah Boarding School dibuka dalam tiga gelombang, mulai 1 Oktober 2026 hingga 25 Juni 2027. Simak jadwal, persyaratan, dan program kurikulumnya.</p>
+              <ul class="news-points">
+                <li><strong>Gelombang I</strong><span>1 Okt – 31 Des 2026</span></li>
+                <li><strong>Gelombang II</strong><span>1 Jan – 30 Mar 2027</span></li>
+                <li><strong>Gelombang III</strong><span>1 Apr – 25 Jun 2027</span></li>
+              </ul>
+              <span class="news-cta" aria-hidden="true">Baca selengkapnya <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="news-detail" hidden>
+              <p>Al Hidayah Boarding School membuka Sistem Penerimaan Murid Baru (SPMB) untuk Tahun Ajaran 2027/2028. Pendaftaran dibagi dalam tiga gelombang dan diakhiri dengan daftar ulang.</p>
+              <h3>Jadwal Pendaftaran</h3>
+              <ol class="timeline">
+                <li><strong>Gelombang I</strong><span>1 Oktober – 31 Desember 2026</span></li>
+                <li><strong>Gelombang II</strong><span>1 Januari – 30 Maret 2027</span></li>
+                <li><strong>Gelombang III</strong><span>1 April – 25 Juni 2027</span></li>
+                <li><strong>Daftar Ulang</strong><span>26 Juni 2027</span></li>
+              </ol>
+              <h3>Persyaratan</h3>
+              <ul class="checklist">
+                <li>Mengisi formulir pendaftaran</li>
+                <li>Fotokopi ijazah terakhir/SKL</li>
+                <li>Fotokopi akta kelahiran</li>
+                <li>Fotokopi kartu keluarga</li>
+                <li>Pas foto 3×4 sebanyak 3 lembar</li>
+              </ul>
+              <h3>Kurikulum Pesantren</h3>
+              <ul class="programs">
+                <li><strong>Kurikulum Diniyyah</strong>Fokus pendalaman ilmu keagamaan pilihan.</li>
+                <li><strong>Kurikulum Reguler</strong>Fokus pendalaman ilmu-ilmu sosial.</li>
+                <li><strong>Program Tahsin</strong>Pembinaan ketepatan makhraj, tajwid, dan kelancaran membaca Al-Qur’an.</li>
+                <li><strong>Program Tahfidz</strong>Pembinaan hafalan Al-Qur’an secara bertahap, terarah, dan berkesinambungan.</li>
+              </ul>
+              <h3>Narahubung</h3>
+              <ul class="contacts">
+                <li>
+                  <a href="https://wa.me/6285161449131" target="_blank" rel="noopener">
+                    <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                    <span><strong>Ustadz Hadi Yudha Prayoga, S.Hum</strong><small>WhatsApp · 0851 6144 9131</small></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/6289697311763" target="_blank" rel="noopener">
+                    <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                    <span><strong>Ustadz Algipari, S.Hum</strong><small>WhatsApp · 0896 9731 1763</small></span>
+                  </a>
+                </li>
+              </ul>
+              <div class="detail-actions">
+                <a class="btn btn--gold btn--sm" href="https://englishsubject-ophee.my.canva.site/al-hidayah-boarding-school#page-2">INFO SPMB</a>
+                <a class="btn btn--outline btn--sm" href="https://drive.google.com/file/d/17CDeq09qwbYQiCgmmJuTmJeNdhBHCMZz/view?usp=drive_link" target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+                  BROSUR SPMB
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card" id="achievement-of-the-month" data-category="prestasi" data-reveal>
+            <div class="news-media">
+              <img src="berita-prestasi-720.jpg.jpeg" width="720" height="900" decoding="async" alt="Poster Achievement of the Month berisi foto dan prestasi empat santri Al Hidayah Boarding School">
+              <span class="news-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="tag tag--prestasi">Prestasi</span>
+                <span class="news-info">
+                  <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                  Kwaran Pancoran Mas
+                </span>
+              </div>
+              <h2 class="news-title"><a href="berita-prestasi.jpg.jpeg" data-open>Achievement of the Month: 4 Gelar Juara Tingkat Kwaran</a></h2>
+              <p class="news-excerpt">Abdul Mafahir, Muhammad Farid Farsyah, Agung Dwi Haryanto, dan Fatih Putra Handoko meraih juara pada perlombaan tingkat Kwaran Pancoran Mas, Kota Depok.</p>
+              <span class="news-cta" aria-hidden="true">Baca selengkapnya <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="news-detail" hidden>
+              <p>Selamat kepada santri Al Hidayah Boarding School yang berhasil meraih juara pada perlombaan tingkat Kwaran Pancoran Mas, Kota Depok. Barakallahu fiikum!</p>
+              <ul class="awards">
+                <li>
+                  <span class="medal medal--3" aria-hidden="true">3</span>
+                  <span><strong>Abdul Mafahir</strong>Juara 3 Lomba PUPK</span>
+                </li>
+                <li>
+                  <span class="medal medal--2" aria-hidden="true">2</span>
+                  <span><strong>Muhammad Farid Farsyah</strong>Juara 2 Lomba Hafalan Surat Pendek</span>
+                </li>
+                <li>
+                  <span class="medal medal--2" aria-hidden="true">2</span>
+                  <span><strong>Agung Dwi Haryanto</strong>Juara 2 Lomba Sketsa Panorama</span>
+                </li>
+                <li>
+                  <span class="medal medal--2" aria-hidden="true">2</span>
+                  <span><strong>Agung Dwi Haryanto &amp; Fatih Putra Handoko</strong>Juara 2 Lomba Hasta Karya</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="news-card" id="tka-preparation-simulation" data-category="kegiatan" data-reveal>
+            <div class="news-media">
+              <img src="berita-tka-720.jpg.jpeg" width="720" height="900" loading="lazy" decoding="async" alt="Poster TKA Preparation and Simulation dengan foto santri mengerjakan simulasi di lab komputer">
+              <span class="news-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="tag tag--kegiatan">Kegiatan</span>
+                <span class="news-info">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <time datetime="2026-10-05">5–8 Oktober 2026</time>
+                </span>
+              </div>
+              <h2 class="news-title"><a href="berita-tka.jpg.jpeg" data-open>Santri Ikuti TKA Preparation &amp; Simulation</a></h2>
+              <p class="news-excerpt">Santri berlatih menghadapi Tes Kemampuan Akademik (TKA) melalui simulasi berbasis komputer di Lab Komputer Yayasan Al Hidayah Rawadenok.</p>
+              <span class="news-cta" aria-hidden="true">Baca selengkapnya <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="news-detail" hidden>
+              <p>Untuk mempersiapkan santri menghadapi Tes Kemampuan Akademik (TKA), Al Hidayah Boarding School mengadakan program TKA Preparation &amp; Simulation. Santri berlatih mengerjakan soal melalui simulasi ujian berbasis komputer.</p>
+              <dl class="facts">
+                <div><dt>Waktu</dt><dd>Senin–Kamis, 5–8 Oktober 2026</dd></div>
+                <div><dt>Tempat</dt><dd>Lab Komputer Yayasan Al Hidayah Rawadenok</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="news-card" id="olimpiade-bahasa-arab" data-category="prestasi" data-reveal>
+            <div class="news-media">
+              <img src="berita-olimpiade.jpg.jpeg" width="640" height="800" loading="lazy" decoding="async" alt="Poster Sarulita Nindya Loka, peserta Olimpiade Bahasa Arab tingkat provinsi">
+              <span class="news-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="tag tag--prestasi">Prestasi</span>
+                <span class="news-info">
+                  <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                  Kota Tasikmalaya
+                </span>
+              </div>
+              <h2 class="news-title"><a href="berita-olimpiade.jpg.jpeg" data-open>Sarulita Nindya Loka Ikuti Olimpiade Bahasa Arab Tingkat Provinsi</a></h2>
+              <p class="news-excerpt">Santri Al Hidayah Boarding School, Sarulita Nindya Loka, mengikuti Olimpiade Bahasa Arab tingkat provinsi yang dilaksanakan di Kota Tasikmalaya.</p>
+              <span class="news-cta" aria-hidden="true">Baca selengkapnya <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="news-detail" hidden>
+              <p>Santri Al Hidayah Boarding School atas nama Sarulita Nindya Loka mengikuti perlombaan Olimpiade Bahasa Arab tingkat provinsi yang dilaksanakan di Kota Tasikmalaya.</p>
+              <dl class="facts">
+                <div><dt>Jenjang</dt><dd>MA/SMA tingkat provinsi</dd></div>
+                <div><dt>Penyelenggara</dt><dd>Forum Bahasa Arab se-Indonesia</dd></div>
+                <div><dt>Lokasi</dt><dd>Kota Tasikmalaya</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="news-card" id="lomba-pramuka-cakrawala" data-category="kegiatan" data-reveal>
+            <div class="news-media news-media--focus">
+              <img src="berita-pramuka.jpg.jpeg" width="799" height="452" loading="lazy" decoding="async" alt="Penyerahan piala lomba pramuka Cakrawala kepada santri">
+              <span class="news-zoom" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <span class="tag tag--kegiatan">Kegiatan</span>
+                <span class="news-info">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <time datetime="2026-08">Agustus 2026</time>
+                </span>
+              </div>
+              <h2 class="news-title"><a href="berita-pramuka.jpg.jpeg" data-open>Alumni Al Hidayah Gelar Lomba Pramuka Cakrawala</a></h2>
+              <p class="news-excerpt">Lomba pramuka yang diselenggarakan oleh alumni Pondok Pesantren Al Hidayah, dengan Red Cordinator sebagai sponsor utama acara.</p>
+              <span class="news-cta" aria-hidden="true">Baca selengkapnya <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="news-detail" hidden>
+              <p>Lomba pramuka Cakrawala diselenggarakan oleh alumni Pondok Pesantren Al Hidayah, dengan Red Cordinator sebagai sponsor utama acara.</p>
+              <dl class="facts">
+                <div><dt>Waktu</dt><dd>Agustus 2026</dd></div>
+                <div><dt>Tempat</dt><dd>Yayasan Al-Hidayah Rawadenok, Depok</dd></div>
+                <div><dt>Penyelenggara</dt><dd>Alumni Pondok Pesantren Al Hidayah</dd></div>
+                <div><dt>Sponsor utama</dt><dd>Red Cordinator</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <aside class="cta-card" aria-labelledby="cta-title" data-reveal>
+          <div class="cta-copy">
+            <p class="cta-eyebrow">SPMB T.A 2027/2028</p>
+            <h2 class="cta-title" id="cta-title">Siap menjadi santri <span class="text-gold">Al Hidayah?</span></h2>
+            <p class="cta-lead">Lihat jadwal, persyaratan, dan brosur lengkap Sistem Penerimaan Murid Baru Al Hidayah Boarding School.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn--gold" href="https://englishsubject-ophee.my.canva.site/al-hidayah-boarding-school#page-2">
+              DAFTAR SANTRI BARU
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://drive.google.com/file/d/17CDeq09qwbYQiCgmmJuTmJeNdhBHCMZz/view?usp=drive_link" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+              LIHAT BROSUR
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="logo.png" width="240" height="228" alt="Logo Pondok Pesantren Al-Hidayah" loading="lazy">
+      <img class="footer-arabic" src="kaligrafi.png" width="798" height="266" alt="معهد الهداية التربوي الإسلامي" lang="ar" loading="lazy">
+      <span class="footer-name">AL HIDAYAH BOARDING SCHOOL</span>
+    </div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-panel">
+      <button class="viewer-close" type="button" id="viewer-close" aria-label="Tutup" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+
+      <figure class="viewer-media" id="viewer-media">
+        <img id="viewer-img" src="berita-spmb.jpg.jpeg" width="1080" height="1350" loading="lazy" decoding="async" alt="">
+      </figure>
+
+      <div class="viewer-body">
+        <div class="viewer-scroll">
+          <div class="viewer-meta" id="viewer-meta"></div>
+          <h2 class="viewer-title" id="viewer-title">Berita</h2>
+          <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
+          <div class="viewer-content" id="viewer-content"></div>
+        </div>
+
+        <div class="viewer-bar">
+          <button class="viewer-step" type="button" id="viewer-prev" aria-label="Berita sebelumnya">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <span class="viewer-count" id="viewer-count"></span>
+          <button class="viewer-step" type="button" id="viewer-next" aria-label="Berita berikutnya">
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <div class="viewer-actions">
+            <a class="viewer-action" id="viewer-full" href="aset/berita-spmb.jpg" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+              <span>Poster penuh</span>
+            </a>
+            <button class="viewer-action" type="button" id="viewer-share">
+              <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>
+              <span>Bagikan</span>
+            </button>
+          </div>
+        </div>
+        <p class="sr-only" id="viewer-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Animasi muncul dipasang paling awal: jika ada skrip lain yang gagal, konten tetap tampil
+    const revealItems = document.querySelectorAll("[data-reveal]");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      // Jeda bertingkat dihitung per kelompok yang muncul bersamaan, agar kartu yang baru
+      // terlihat saat digulir tidak menunggu jeda milik animasi pembuka
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+          entry.target.style.setProperty("--delay", `${index * 0.08}s`);
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.1 });
+      revealItems.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Navbar: transparan di atas judul halaman, padat setelah digulir; menu lipat di HP
+    const nav = document.getElementById("nav");
+    const menu = document.getElementById("menu");
+    const menuToggle = document.getElementById("menu-toggle");
+    const setMenu = (open) => {
+      nav.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    };
+    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
+    });
+
+    // Penyaring kategori; jumlah per kategori dihitung dari kartu agar selalu sesuai isi halaman
+    const cards = Array.from(document.querySelectorAll(".news-card"));
+    const shownCards = () => cards.filter((card) => !card.hidden);
+    const toolbar = document.getElementById("toolbar");
+    const chips = Array.from(toolbar.querySelectorAll("[data-filter]"));
+    const resultCount = document.getElementById("result-count");
+
+    const applyFilter = (filter) => {
+      cards.forEach((card) => {
+        card.hidden = filter !== "semua" && card.dataset.category !== filter;
+      });
+      chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.filter === filter)));
+      resultCount.textContent = `Menampilkan ${shownCards().length} berita`;
+    };
+
+    chips.forEach((chip) => {
+      const filter = chip.dataset.filter;
+      const total = filter === "semua"
+        ? cards.length
+        : cards.filter((card) => card.dataset.category === filter).length;
+      chip.querySelector(".chip-count").textContent = String(total);
+      chip.hidden = total === 0;
+
+      chip.addEventListener("click", () => {
+        if (chip.getAttribute("aria-pressed") === "true") return;
+        if (reduceMotion || !document.startViewTransition) {
+          applyFilter(filter);
+          return;
+        }
+        // Kartu bergeser halus ke posisi barunya; nama transisi hanya dipasang selama animasi
+        cards.forEach((card, index) => { card.style.viewTransitionName = `berita-${index}`; });
+        document.startViewTransition(() => applyFilter(filter)).finished.finally(() => {
+          cards.forEach((card) => { card.style.viewTransitionName = ""; });
+        });
+      });
+    });
+
+    applyFilter("semua");
+    toolbar.hidden = false;
+
+    // Penampil berita: poster ukuran penuh beserta rinciannya dalam dialog.
+    // Tanpa dukungan <dialog>, tautan kartu tetap membuka poster seperti biasa.
+    const viewer = document.getElementById("viewer");
+    if (typeof viewer.showModal === "function") {
+      const viewerPanel = viewer.querySelector(".viewer-panel");
+      const viewerScroll = viewer.querySelector(".viewer-scroll");
+      const viewerMedia = document.getElementById("viewer-media");
+      const viewerImg = document.getElementById("viewer-img");
+      const viewerMeta = document.getElementById("viewer-meta");
+      const viewerTitle = document.getElementById("viewer-title");
+      const viewerContent = document.getElementById("viewer-content");
+      const viewerCount = document.getElementById("viewer-count");
+      const viewerStatus = document.getElementById("viewer-status");
+      const viewerFull = document.getElementById("viewer-full");
+      const prevButton = document.getElementById("viewer-prev");
+      const nextButton = document.getElementById("viewer-next");
+      const shareButton = document.getElementById("viewer-share");
+      const shareLabel = shareButton.querySelector("span");
+      let activeCard = null;
+
+      // Alamat berita.html#id agar berita yang sedang dibuka bisa dibagikan
+      const setHash = (hash) => {
+        try {
+          history.replaceState(null, "", hash || location.pathname + location.search);
+        } catch (error) {
+          // Sebagian browser menolak replaceState untuk file lokal: penampil tetap berjalan
+        }
+      };
+
+      const markLoaded = () => viewerMedia.classList.remove("is-loading");
+      viewerImg.addEventListener("load", markLoaded);
+      viewerImg.addEventListener("error", markLoaded);
+
+      const cloneChildren = (el) => Array.from(el.cloneNode(true).childNodes);
+
+      const showCard = (card, announce) => {
+        const link = card.querySelector("[data-open]");
+        const thumb = card.querySelector(".news-media img");
+        const list = shownCards();
+        const position = list.indexOf(card) + 1;
+        activeCard = card;
+
+        viewerMedia.classList.add("is-loading");
+        viewerImg.loading = "eager";
+        viewerImg.alt = thumb.alt;
+        viewerImg.width = Number(thumb.getAttribute("width"));
+        viewerImg.height = Number(thumb.getAttribute("height"));
+        viewerImg.src = link.href;
+        if (viewerImg.complete) markLoaded();
+        viewerFull.href = link.href;
+
+        viewerTitle.textContent = link.textContent.trim();
+        viewerMeta.replaceChildren(...cloneChildren(card.querySelector(".news-meta")));
+        viewerContent.replaceChildren(...cloneChildren(card.querySelector(".news-detail")));
+        viewerCount.textContent = `${position} / ${list.length}`;
+        prevButton.disabled = list.length < 2;
+        nextButton.disabled = list.length < 2;
+        if (announce) viewerStatus.textContent = `Berita ${position} dari ${list.length}: ${viewerTitle.textContent}`;
+
+        viewerScroll.scrollTop = 0;
+        viewerPanel.scrollTop = 0;
+        setHash(`#${card.id}`);
+      };
+
+      const openViewer = (card) => {
+        showCard(card, false);
+        if (viewer.open) return;
+        root.style.setProperty("--scrollbar", `${window.innerWidth - root.clientWidth}px`);
+        root.classList.add("is-locked");
+        viewer.showModal();
+      };
+
+      const step = (direction) => {
+        const list = shownCards();
+        const index = list.indexOf(activeCard);
+        showCard(list[(index + direction + list.length) % list.length], true);
+      };
+
+      cards.forEach((card) => {
+        card.querySelector("[data-open]").addEventListener("click", (event) => {
+          // Ctrl/Cmd/Shift + klik tetap membuka poster di tab baru
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          openViewer(card);
+        });
+      });
+
+      prevButton.addEventListener("click", () => step(-1));
+      nextButton.addEventListener("click", () => step(1));
+      document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+
+      viewer.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") step(-1);
+        if (event.key === "ArrowRight") step(1);
+      });
+
+      // Klik di area gelap di luar panel menutup dialog
+      viewer.addEventListener("click", (event) => {
+        if (event.target === viewer) viewer.close();
+      });
+
+      viewer.addEventListener("close", () => {
+        root.classList.remove("is-locked");
+        setHash("");
+        // Fokus kembali ke berita terakhir yang dilihat, bukan hanya yang pertama dibuka
+        activeCard.querySelector("[data-open]").focus();
+      });
+
+      shareButton.addEventListener("click", async () => {
+        const data = { title: viewerTitle.textContent, url: location.href };
+        try {
+          if (navigator.share) {
+            await navigator.share(data);
+            return;
+          }
+          await navigator.clipboard.writeText(data.url);
+          shareLabel.textContent = "Tautan disalin";
+          setTimeout(() => { shareLabel.textContent = "Bagikan"; }, 2000);
+        } catch (error) {
+          // Pengguna membatalkan dialog bagikan: tidak perlu tindakan
+        }
+      });
+
+      // Tautan langsung ke sebuah berita (berita.html#id) membuka penampilnya
+      const linkedCard = cards.find((card) => `#${card.id}` === location.hash);
+      if (linkedCard) openViewer(linkedCard);
+    }
+  </script>
+</body>
+</html>
